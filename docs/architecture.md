@@ -1,0 +1,47 @@
+# MyExpert architecture foundation
+
+## Stage 1 scope
+
+The public website uses Next.js App Router, React and TypeScript. Its public pages explain the programme, official six-module curriculum, admissions requirements, certificate status and common questions.
+
+Supabase is the planned production backend for account authentication, PostgreSQL and private file storage. The repository contains an initial schema migration and environment variable names. No Supabase project is connected yet, so application registration, login, examination attempts, payments and learning records are not active.
+
+## Access boundaries
+
+- Applicants can read only their own application and create a draft application for themselves.
+- Students can read only their own enrolment record.
+- Users can read their own profile and role grants.
+- Users cannot assign or elevate their own roles.
+- Programme, module and lesson content is publicly readable only after publication.
+- Exam answers, answer keys, timing and scoring are reserved for trusted server operations.
+- Payment callbacks must be verified server-side before enrolment is created.
+- Audit records are server-only.
+- Supabase service-role keys and payment secrets must never be exposed to the browser.
+
+## Planned data areas
+
+Identity and roles: profiles, role grants.
+
+Admissions: applications and supporting documents.
+
+Examinations: private question bank, answer keys, timed attempts, answers and results.
+
+Commerce: configurable programme pricing, payment orders, provider transactions, refunds and webhook events.
+
+Learning: programmes, modules, lessons, learning resources and persistent progress.
+
+Assessment: assignments, uploads, rubrics, grades and tutor feedback.
+
+Operations: tutor assignments, announcements, certificates, verification records and audit logs.
+
+## External services to configure
+
+- Supabase Auth and PostgreSQL for account and data services.
+- Supabase Storage or an equivalent private object store for documents and assignment files.
+- Stripe, Paystack or Flutterwave for payments after the registered business selects its provider and operating currency.
+- Cloudflare Stream or an equivalent controlled video delivery service for lessons.
+- Vercel for web hosting.
+
+## Before using the migration
+
+Create the intended Supabase project, inspect the SQL migration, and apply it only to that project. Set the public Supabase URL and anon key in local deployment settings. Keep service credentials in server-only secrets. Configure role grants and admin provisioning through trusted server operations.

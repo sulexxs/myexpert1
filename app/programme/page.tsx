@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageIntro } from "../../components/page-intro";
+
+export const metadata: Metadata = { title: "The programme" };
+export default function ProgrammePage() {
+  return <main><PageIntro label="THE MYEXPERT PROGRAMME" title="Prepare for the real work of teaching English online.">An eight-week professional training pathway for aspiring online English teachers, designed for self-paced study and practical skill building.</PageIntro>
+    <section className="page-content page-wrap content-narrow">
+      <h2>A professional learning experience</h2><p>MyExpert combines recorded instruction, independent study, practical assignments and tutor review. The curriculum is organised across eight weeks, while students move through lessons at their own pace. Assessment milestones help learners demonstrate their progress.</p>
+      <div className="content-grid"><article className="content-card"><h3>Learn on demand</h3><p>Recorded lessons and resources are available when you are ready to study. Pause, resume and revisit learning as needed.</p></article><article className="content-card"><h3>Put learning into practice</h3><p>Complete teaching demonstrations, create professional materials and receive feedback on your submissions.</p></article></div>
+      <h2>What the programme covers</h2><p>The six modules move from setting up your teaching environment through English foundations and practical teaching, then into career preparation.</p>
+      <div className="notice">Modules 1 and 2 can run concurrently. Lesson and assessment prerequisites will guide progress without forcing every module into a rigid sequence.</div>
+      <h2>Admission and enrolment</h2><p>Applicants first complete the English proficiency entrance examination. A score of at least 30 out of 50 qualifies an applicant to review the programme fee and continue to payment. Course access begins after payment is verified.</p>
+      <h2>Programme completion</h2><p>Graduation requires completion of all six modules, required assignments and assessments, and all three practical teaching demonstrations. Successful graduates are eligible for a verifiable MyExpert Certificate of Completion.</p>
+      <Link className="button button-gold" href="/curriculum">Explore the curriculum <span aria-hidden="true">→</span></Link>
+    </section>
+  </main>;
+}
