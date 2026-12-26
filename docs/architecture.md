@@ -24,11 +24,11 @@ Identity and roles: profiles, role grants.
 
 Admissions: applications and supporting documents.
 
-Course checkpoint: private English readiness question bank, answer keys, timed attempts, answers and results. Verified payment unlocks course access; passing this first checkpoint unlocks the teaching modules. It is not used to decide admission.
+Course checkpoint: an optional 60-minute English preparation class followed by a required English readiness test. Students may skip the class and go directly to the test. Keep the question bank and answer keys private; attempts, answers and results are server-controlled. Verified payment unlocks course access; passing the test unlocks the teaching modules. It is not used to decide admission.
 
 Commerce: configurable programme pricing, payment orders, provider transactions, refunds and webhook events.
 
-Learning: programmes, modules, lessons, learning resources and persistent progress.
+Learning: programmes, modules, short interactive lessons, learning resources and persistent progress. Break modules into small learning steps with explanations, practice activities, knowledge checks, feedback and resume points.
 
 Assessment: assignments, uploads, rubrics, grades and tutor feedback.
 
