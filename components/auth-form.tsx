@@ -17,6 +17,9 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -26,6 +29,10 @@ export function AuthForm({ mode }: AuthFormProps) {
     event.preventDefault();
     setMessage("");
     setErrorMessage("");
+    if (isRegister && password !== confirmPassword) {
+      setErrorMessage("The passwords do not match. Please check both fields.");
+      return;
+    }
     setBusy(true);
 
     try {
@@ -94,15 +101,50 @@ export function AuthForm({ mode }: AuthFormProps) {
       </label>
       <label className="auth-field">
         <span>Password</span>
-        <input
-          autoComplete={isRegister ? "new-password" : "current-password"}
-          minLength={8}
-          onChange={(event) => setPassword(event.target.value)}
-          required
-          type="password"
-          value={password}
-        />
+        <span className="password-input-wrap">
+          <input
+            autoComplete={isRegister ? "new-password" : "current-password"}
+            minLength={8}
+            onChange={(event) => setPassword(event.target.value)}
+            required
+            type={showPassword ? "text" : "password"}
+            value={password}
+          />
+          <button
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-pressed={showPassword}
+            className="password-visibility"
+            onClick={() => setShowPassword((visible) => !visible)}
+            type="button"
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </span>
       </label>
+      {isRegister && (
+        <label className="auth-field">
+          <span>Confirm password</span>
+          <span className="password-input-wrap">
+            <input
+              autoComplete="new-password"
+              minLength={8}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+              required
+              type={showConfirmPassword ? "text" : "password"}
+              value={confirmPassword}
+            />
+            <button
+              aria-label={showConfirmPassword ? "Hide confirmed password" : "Show confirmed password"}
+              aria-pressed={showConfirmPassword}
+              className="password-visibility"
+              onClick={() => setShowConfirmPassword((visible) => !visible)}
+              type="button"
+            >
+              {showConfirmPassword ? "Hide" : "Show"}
+            </button>
+          </span>
+        </label>
+      )}
       {errorMessage && <p className="auth-message auth-error" role="alert">{errorMessage}</p>}
       {message && <p className="auth-message auth-success" role="status">{message}</p>}
       <button className="button button-gold auth-submit" disabled={busy} type="submit">
