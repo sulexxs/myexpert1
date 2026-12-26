@@ -42,7 +42,7 @@ Open http://localhost:3000.
 
 ## Platform services
 
-Supabase browser and server clients are configured through `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. The Next.js proxy refreshes Supabase authentication sessions. Application submission, account login, examinations, payment, course access, file uploads and learner progress are not active yet; those flows still need to be built and connected.
+Supabase browser and server clients are configured through `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Applicant account creation, email confirmation and login use Supabase Auth. The full application form, examinations, payment, course access, file uploads and learner progress still need to be built and connected.
 
 The database migration is a starter foundation. Review it against the intended Supabase project and security policies before applying it. Do not expose service-role keys, payment credentials or examination answer keys in browser code.
 

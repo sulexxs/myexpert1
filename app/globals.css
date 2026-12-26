@@ -132,6 +132,22 @@ h2{margin:12px 0;color:var(--navy);font:400 clamp(31px,3.25vw,45px)/1.2 var(--se
 .status-panel{padding:31px;border:1px solid var(--line);background:var(--ivory)}
 .status-panel h2{margin-top:0;font-size:30px}
 .status-panel .button{margin-top:12px}
+.auth-panel{max-width:620px;margin-inline:auto}
+.auth-form{display:grid;gap:16px;margin-top:24px}
+.auth-field{display:grid;gap:7px;color:var(--navy);font-size:12px;font-weight:700}
+.auth-field input{width:100%;min-height:46px;padding:10px 12px;border:1px solid #cfcabf;border-radius:2px;background:var(--paper);color:var(--ink);font:14px var(--sans)}
+.auth-field input:focus-visible{outline:3px solid #b78e38;outline-offset:2px}
+.auth-submit{width:100%;cursor:pointer}
+.auth-submit:disabled{cursor:wait;opacity:.7}
+.auth-message{margin:0;padding:12px 14px;font-size:12px;line-height:1.6}
+.auth-error{border:1px solid #dba3a0;background:#fff5f4;color:#842f29}
+.auth-success{border:1px solid #9bbda1;background:#f2faf3;color:#255732}
+.auth-switch{margin:0;color:#596779;font-size:12px}
+.auth-switch a{color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold-deep);text-underline-offset:3px}
+.auth-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.auth-actions .button{margin-top:0}
+.button-quiet{border:1px solid #b8bdc4;color:var(--navy);background:transparent}
+.button-quiet:hover{background:#fffefa}
 .contact-list{display:grid;gap:12px;margin-top:20px}
 .contact-list a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold-deep);text-underline-offset:4px}
 @media(max-width:1000px){

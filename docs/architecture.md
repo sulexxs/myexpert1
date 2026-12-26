@@ -4,7 +4,7 @@
 
 The public website uses Next.js App Router, React and TypeScript. Its public pages explain the programme, official six-module curriculum, admissions requirements, certificate status and common questions.
 
-Supabase is the production backend for account authentication, PostgreSQL and private file storage. Browser and server client helpers use the public project URL and publishable key, and the Next.js proxy refreshes auth sessions. Application registration, login screens, examination attempts, payments and learning records are not active yet.
+Supabase is the production backend for account authentication, PostgreSQL and private file storage. Browser and server client helpers use the public project URL and publishable key, and the Next.js proxy refreshes auth sessions. Applicant account creation, email confirmation and login are connected. The application form, examination attempts, payments and learning records are not active yet.
 
 ## Access boundaries
 
