@@ -23,7 +23,7 @@ Open http://localhost:3000.
 - `components/` holds shared navigation, footer, icons and page framing.
 - `public/images/` contains the locally stored page photography.
 - `docs/architecture.md` describes the intended backend boundaries and service integrations.
-- `supabase/migrations/` contains the initial database foundation.
+- `supabase/migrations/` contains the database foundation and applicant application setup.
 - `.env.example` lists the public Supabase settings required once a Supabase project exists.
 
 ## Included public pages
@@ -42,9 +42,9 @@ Open http://localhost:3000.
 
 ## Platform services
 
-Supabase browser and server clients are configured through `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Applicant account creation, email confirmation and login use Supabase Auth. The full application form, examinations, payment, course access, file uploads and learner progress still need to be built and connected.
+Supabase browser and server clients are configured through `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Applicant account creation, email confirmation, login and application details are connected. Applicants can save a draft or submit their details. Payment checkout, the English preparation class and readiness check, course access, file uploads and learner progress still need to be built and connected.
 
-The database migration is a starter foundation. Review it against the intended Supabase project and security policies before applying it. Do not expose service-role keys, payment credentials or examination answer keys in browser code.
+Apply the migrations in order to the intended Supabase project. Review each migration and its security policies before applying it. Do not expose service-role keys, payment credentials or examination answer keys in browser code.
 
 Programme price and currency remain configurable and are not shown on the public site until confirmed.
 

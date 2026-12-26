@@ -4,11 +4,11 @@
 
 The public website uses Next.js App Router, React and TypeScript. Its public pages explain the programme, official six-module curriculum, admissions requirements, certificate status and common questions.
 
-Supabase is the production backend for account authentication, PostgreSQL and private file storage. Browser and server client helpers use the public project URL and publishable key, and the Next.js proxy refreshes auth sessions. Applicant account creation, email confirmation and login are connected. The application form, payment flow, course checkpoint attempts and learning records are not active yet.
+Supabase is the production backend for account authentication, PostgreSQL and private file storage. Browser and server client helpers use the public project URL and publishable key, and the Next.js proxy refreshes auth sessions. Applicant account creation, email confirmation, login and application detail drafts/submission are connected. Payment flow, course checkpoint attempts and learning records are not active yet.
 
 ## Access boundaries
 
-- Applicants can read only their own application and create a draft application for themselves.
+- Applicants can read only their own application, save only their own draft and submit complete details once. Submitted applications are read-only to applicants.
 - Students can read only their own enrolment record.
 - Users can read their own profile and role grants.
 - Users cannot assign or elevate their own roles.
@@ -22,7 +22,7 @@ Supabase is the production backend for account authentication, PostgreSQL and pr
 
 Identity and roles: profiles, role grants.
 
-Admissions: applications and supporting documents.
+Admissions: the application form stores country, education background, English learning/teaching background and motivation. Applicant submissions remain separate from payment and course access.
 
 Course checkpoint: an optional 60-minute English preparation class followed by a required English readiness test. Students may skip the class and go directly to the test. Keep the question bank and answer keys private; attempts, answers and results are server-controlled. Verified payment unlocks course access; passing the test unlocks the teaching modules. It is not used to decide admission.
 
@@ -42,6 +42,6 @@ Operations: tutor assignments, announcements, certificates, verification records
 - Cloudflare Stream or an equivalent controlled video delivery service for lessons.
 - Vercel for web hosting.
 
-## Before using the migration
+## Database migrations
 
-Create the intended Supabase project, inspect the SQL migration, and apply it only to that project. Set the public Supabase URL and anon key in local deployment settings. Keep service credentials in server-only secrets. Configure role grants and admin provisioning through trusted server operations.
+Apply the migrations in numeric order to the intended Supabase project. Migration `0002_applicant_application_details.sql` seeds the published programme record required by the application form and adds applicant submission constraints and policies. Set the public Supabase URL and publishable key in deployment settings. Keep service credentials in server-only secrets. Configure role grants and admin provisioning through trusted server operations.
