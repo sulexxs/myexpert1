@@ -4,7 +4,7 @@
 
 The public website uses Next.js App Router, React and TypeScript. Its public pages explain the programme, official six-module curriculum, admissions requirements, certificate status and common questions.
 
-Supabase is the production backend for account authentication, PostgreSQL and private file storage. Browser and server client helpers use the public project URL and publishable key, and the Next.js proxy refreshes auth sessions. Applicant account creation, email confirmation and login are connected. The application form, examination attempts, payments and learning records are not active yet.
+Supabase is the production backend for account authentication, PostgreSQL and private file storage. Browser and server client helpers use the public project URL and publishable key, and the Next.js proxy refreshes auth sessions. Applicant account creation, email confirmation and login are connected. The application form, payment flow, course checkpoint attempts and learning records are not active yet.
 
 ## Access boundaries
 
@@ -24,7 +24,7 @@ Identity and roles: profiles, role grants.
 
 Admissions: applications and supporting documents.
 
-Examinations: private question bank, answer keys, timed attempts, answers and results.
+Course checkpoint: private English readiness question bank, answer keys, timed attempts, answers and results. Verified payment unlocks course access; passing this first checkpoint unlocks the teaching modules. It is not used to decide admission.
 
 Commerce: configurable programme pricing, payment orders, provider transactions, refunds and webhook events.
 

@@ -13,10 +13,10 @@ const modules = [
 ];
 export default function CurriculumPage() {
   return <main><PageIntro label="THE CURRICULUM" title="A practical pathway, from setup to your first teaching role.">Six modules form an eight-week learning pathway. Recorded lessons support independent study, while compulsory assignments and practical assessments demonstrate applied skills.</PageIntro>
-    <section className="page-content page-wrap content-narrow"><div className="content-grid">{modules.map(([number,title,week,content,assessment])=><article className="content-card" key={number}><span className="feature-number">{number} · {week}</span><h3>{title}</h3><p>{content}</p><p><strong>Main assessment</strong><br/>{assessment}</p></article>)}</div>
+    <section className="page-content page-wrap content-narrow"><div className="notice"><strong>Before Module 1:</strong> Once payment is verified, students start with the English readiness check inside the course. Passing it unlocks the six teaching modules. It is a course checkpoint, not an admissions exam.</div><div className="content-grid">{modules.map(([number,title,week,content,assessment])=><article className="content-card" key={number}><span className="feature-number">{number} · {week}</span><h3>{title}</h3><p>{content}</p><p><strong>Main assessment</strong><br/>{assessment}</p></article>)}</div>
       <h2>Learning and assessment</h2><p>Students can pause and resume lessons, revisit completed material and submit practical work online. Tutors review demonstrations and provide feedback. Modules 1 and 2 may progress together, with prerequisites used where a lesson or assessment depends on earlier work.</p>
       <div className="notice">The programme awards a MyExpert Certificate of Completion. It is not represented as an externally accredited TEFL or TESOL qualification.</div>
-      <Link className="button button-gold" href="/admissions">See the admission steps <span aria-hidden="true">→</span></Link>
+      <Link className="button button-gold" href="/admissions">See how enrolment works <span aria-hidden="true">→</span></Link>
     </section>
   </main>;
 }
