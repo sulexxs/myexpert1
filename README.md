@@ -42,7 +42,7 @@ Open http://localhost:3000.
 
 ## Platform services
 
-Supabase, payment processing and lesson video services are not configured yet. Application submission, account login, examinations, payment, course access, file uploads and learner progress are not active in this public-site preview.
+Supabase browser and server clients are configured through `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. The Next.js proxy refreshes Supabase authentication sessions. Application submission, account login, examinations, payment, course access, file uploads and learner progress are not active yet; those flows still need to be built and connected.
 
 The database migration is a starter foundation. Review it against the intended Supabase project and security policies before applying it. Do not expose service-role keys, payment credentials or examination answer keys in browser code.
 
@@ -50,4 +50,4 @@ Programme price and currency remain configurable and are not shown on the public
 
 ## Deployment preparation
 
-The project is set up for Next.js deployment on Vercel. A production deployment still needs a verified project owner, configured environment settings, the academy domain and backend services.
+The project is set up for Next.js deployment on Vercel. Production Supabase environment variables have been added to Vercel. Preview and Development scopes, the academy domain and the remaining backend flows still need configuration.
