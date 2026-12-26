@@ -39,6 +39,15 @@ export async function POST(request: Request) {
     .eq("id", application.programme_id)
     .maybeSingle();
   if (programmeError || !programme?.is_published || !programme.fee_minor_units || programme.currency_code !== "NGN") {
+    console.error("Payment programme lookup failed", {
+      hasError: Boolean(programmeError),
+      errorCode: programmeError?.code ?? null,
+      errorMessage: programmeError?.message ?? null,
+      programmeFound: Boolean(programme),
+      isPublished: programme?.is_published ?? null,
+      hasFee: Boolean(programme?.fee_minor_units),
+      currencyCode: programme?.currency_code ?? null,
+    });
     return NextResponse.json({ error: "The programme payment settings are not ready." }, { status: 503 });
   }
 
