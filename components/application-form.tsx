@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "../lib/supabase/client";
 
 type ApplicationDetails = {
@@ -24,6 +25,7 @@ export function ApplicationForm({
   initialDetails,
   alreadySubmitted = false,
 }: ApplicationFormProps) {
+  const router = useRouter();
   const [details, setDetails] = useState(initialDetails);
   const [submitted, setSubmitted] = useState(alreadySubmitted);
   const [notice, setNotice] = useState("");
@@ -109,7 +111,8 @@ export function ApplicationForm({
           .eq("status", "draft");
         if (error) throw error;
         setSubmitted(true);
-        setNotice("Your application details have been submitted. Payment checkout will be the next step once it is connected.");
+        setNotice("Your application details have been submitted. Continue below to complete the programme payment.");
+        router.refresh();
       } else {
         setNotice("Your application draft has been saved. You can return and finish it later.");
       }
@@ -125,7 +128,7 @@ export function ApplicationForm({
       <div className="status-panel application-confirmation" role="status">
         <span className="section-label">APPLICATION RECEIVED</span>
         <h2>Your details are submitted.</h2>
-        <p>{notice || "Your application is on record. Payment checkout will be the next step once it is connected."}</p>
+        <p>{notice || "Your application is on record. Continue below to complete the programme payment."}</p>
       </div>
     );
   }

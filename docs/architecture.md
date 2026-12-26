@@ -4,7 +4,7 @@
 
 The public website uses Next.js App Router, React and TypeScript. Its public pages explain the programme, official six-module curriculum, admissions requirements, certificate status and common questions.
 
-Supabase is the production backend for account authentication, PostgreSQL and private file storage. Browser and server client helpers use the public project URL and publishable key, and the Next.js proxy refreshes auth sessions. Applicant account creation, email confirmation, login and application detail drafts/submission are connected. Payment flow, course checkpoint attempts and learning records are not active yet.
+Supabase is the production backend for account authentication, PostgreSQL and private file storage. Browser and server client helpers use the public project URL and publishable key, and the Next.js proxy refreshes auth sessions. Applicant account creation, email confirmation, login and application detail drafts/submission are connected. Paystack checkout and server-side payment verification are implemented. Course checkpoint attempts and learning records are not active yet.
 
 ## Access boundaries
 
@@ -22,7 +22,7 @@ Supabase is the production backend for account authentication, PostgreSQL and pr
 
 Identity and roles: profiles, role grants.
 
-Admissions: the application form stores country, education background, English learning/teaching background and motivation. Applicant submissions remain separate from payment and course access.
+Admissions: the application form stores country, education background, English learning/teaching background and motivation. Applicant submissions remain separate from payment and course access. Programme payment is ₦20,000 NGN through Paystack. Checkout is created on the server, and callback/webhook confirmation is verified against the server-side Paystack API before enrolment is written.
 
 Course checkpoint: an optional 60-minute English preparation class followed by a required English readiness test. Students may skip the class and go directly to the test. Keep the question bank and answer keys private; attempts, answers and results are server-controlled. Verified payment unlocks course access; passing the test unlocks the teaching modules. It is not used to decide admission.
 
@@ -38,10 +38,10 @@ Operations: tutor assignments, announcements, certificates, verification records
 
 - Supabase Auth and PostgreSQL for account and data services.
 - Supabase Storage or an equivalent private object store for documents and assignment files.
-- Stripe, Paystack or Flutterwave for payments after the registered business selects its provider and operating currency.
+- Paystack for programme payments in NGN; the secret key, webhook signing secret and Supabase service role key are server-only environment variables.
 - Cloudflare Stream or an equivalent controlled video delivery service for lessons.
 - Vercel for web hosting.
 
 ## Database migrations
 
-Apply the migrations in numeric order to the intended Supabase project. Migration `0002_applicant_application_details.sql` seeds the published programme record required by the application form and adds applicant submission constraints and policies. Set the public Supabase URL and publishable key in deployment settings. Keep service credentials in server-only secrets. Configure role grants and admin provisioning through trusted server operations.
+Apply the migrations in numeric order to the intended Supabase project. Migration `0002_applicant_application_details.sql` seeds the published programme record required by the application form and adds applicant submission constraints and policies. Migration `0003_paystack_payments.sql` sets the fee to ₦20,000 NGN and adds private payment order records. Set the public Supabase URL and publishable key in deployment settings. Keep `SUPABASE_SERVICE_ROLE_KEY`, `PAYSTACK_SECRET_KEY` and `PAYSTACK_WEBHOOK_SECRET` in server-only secrets. Configure the Paystack webhook URL as `https://myexpert1.vercel.app/api/payments/paystack/webhook`. Configure role grants and admin provisioning through trusted server operations.

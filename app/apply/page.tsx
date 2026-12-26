@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplicationForm } from "../../components/application-form";
+import { PaymentButton } from "../../components/payment-button";
 import { PageIntro } from "../../components/page-intro";
 import { createClient } from "../../lib/supabase/server";
 
@@ -54,13 +55,17 @@ export default async function ApplyPage() {
 
   const { data: application } = await supabase
     .from("applications")
-    .select("status, country, education_summary, english_background, motivation")
+    .select("id, status, country, education_summary, english_background, motivation")
     .eq("applicant_id", user.id)
     .eq("programme_id", programme.id)
     .in("status", ["draft", "submitted"])
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
+
+  const { data: enrolment } = application?.status === "submitted"
+    ? await supabase.from("student_enrolments").select("id").eq("student_id", user.id).eq("programme_id", programme.id).maybeSingle()
+    : { data: null };
 
   return (
     <main>
@@ -82,6 +87,24 @@ export default async function ApplyPage() {
             }}
             programmeId={programme.id}
           />
+          {application?.status === "submitted" && (
+            <div className="payment-panel">
+              {enrolment ? (
+                <div className="status-panel application-confirmation" role="status">
+                  <span className="section-label">PAYMENT CONFIRMED</span>
+                  <h2>You’re enrolled.</h2>
+                  <p>Your ₦20,000 payment has been verified. We’ll continue setting up your learning classroom and English readiness check.</p>
+                </div>
+              ) : (
+                <>
+                  <span className="section-label">NEXT · PROGRAMME PAYMENT</span>
+                  <h2>Secure your course access.</h2>
+                  <p>Pay the ₦20,000 programme fee through Paystack. We verify the payment before recording your enrolment.</p>
+                  <PaymentButton applicationId={application.id} />
+                </>
+              )}
+            </div>
+          )}
         </div>
       </section>
     </main>
