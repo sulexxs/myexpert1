@@ -119,7 +119,7 @@ export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
   }
 
   return <section className="module-one" aria-label="Module 1 lessons">
-    {previewMode && <div className="notice module-one-complete"><strong>Staff preview.</strong> Student payment and checkpoint requirements still apply. Progress here is temporary and will not be saved.</div>}
+    {previewMode && <div className="notice module-one-complete"><strong>Free course preview.</strong> You can work through the lessons without payment. Sign in to save your progress.</div>}
     <aside className="module-one-sidebar">
       <div className="prep-progress-copy"><span>MODULE PROGRESS</span><strong>{finishedCount}/{lessons.length}</strong></div>
       <div className="prep-progress-track" role="progressbar" aria-label="Module 1 progress" aria-valuemin={0} aria-valuemax={lessons.length} aria-valuenow={finishedCount}><span style={{ width: `${(finishedCount / lessons.length) * 100}%` }} /></div>
@@ -137,7 +137,7 @@ export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
         <div className="module-one-checklist"><h4>Put it into practice</h4><p>Complete these small actions, then save this lesson.</p>{lesson.practice.map((item, index) => <label key={item}><input type="checkbox" checked={checked[index]} onChange={(event) => { const next = [...checked]; next[index] = event.target.checked; setChecked(next); setMessage(""); }} /><span>{item}</span></label>)}</div>
       </section>
       <div className="module-one-actions"><p className="module-one-save-state" role="status">{loading ? "Loading your saved progress…" : loadError ? "Your lesson is available, but saved progress could not be loaded. Refresh this page to try again." : message || (completed.includes(lesson.key) ? "This lesson is saved as complete." : "Choose the correct answer and finish the practice steps to complete this lesson.")}</p><button className="button button-gold" type="button" disabled={!ready || saving || loading} onClick={markComplete}>{saving ? "Saving…" : completed.includes(lesson.key) ? "Save lesson again" : "Mark lesson complete"}</button></div>
-      {finishedCount === lessons.length && <div className="notice module-one-complete"><strong>Module 1 complete.</strong> You have completed all five teaching setup lessons. Your progress is saved to your account.</div>}
+      {finishedCount === lessons.length && <div className="notice module-one-complete"><strong>Module 1 complete.</strong> You have completed all five teaching setup lessons. {previewMode ? "This preview progress is temporary." : "Your progress is saved to your account."}</div>}
       <nav className="module-one-nav" aria-label="Lesson navigation"><button type="button" className="button button-quiet" disabled={active === 0} onClick={() => selectLesson(active - 1)}>← Previous lesson</button><button type="button" className="button button-quiet" disabled={active === lessons.length - 1} onClick={() => selectLesson(active + 1)}>Next lesson →</button></nav>
     </div>
   </section>;

@@ -129,7 +129,7 @@ export function PreparationClass() {
             )}
           </div>
         </div>
-        {completed.length === lessons.length && <div className="notice" role="status"><strong>Preparation class complete.</strong> You have worked through all six practice lessons. The preparation class is optional; continue to the required English checkpoint when your course enrolment is confirmed.<p><a className="button button-gold" href="/readiness-check">Continue to the English checkpoint <span aria-hidden="true">→</span></a></p></div>}
+        {completed.length === lessons.length && <div className="notice" role="status"><strong>Preparation class complete.</strong> You have worked through all six practice lessons. The preparation class is optional; continue to the English checkpoint whenever you are ready.<p><a className="button button-gold" href="/readiness-check">Continue to the English checkpoint <span aria-hidden="true">→</span></a></p></div>}
       </div>
     </section>
   );

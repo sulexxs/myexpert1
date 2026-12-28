@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "../../../../lib/supabase/admin";
 import { createClient } from "../../../../lib/supabase/server";
-import { hasActiveCourseAccess } from "../../../../lib/classroom-access.server";
 
 export const runtime = "nodejs";
 
@@ -25,7 +24,6 @@ export async function GET() {
   if (!user) return NextResponse.json({ error: "Log in to open your lessons." }, { status: 401 });
 
   try {
-    if (!(await hasActiveCourseAccess(user.id))) return NextResponse.json({ error: "Your course checkpoint and enrolment must be complete first." }, { status: 403 });
     const admin = createAdminClient();
     const { data, error } = await admin.from("student_lesson_progress").select("lesson_key").eq("student_id", user.id);
     if (error) throw error;
@@ -46,7 +44,6 @@ export async function POST(request: Request) {
   }
 
   try {
-    if (!(await hasActiveCourseAccess(user.id))) return NextResponse.json({ error: "Your course checkpoint and enrolment must be complete first." }, { status: 403 });
     const admin = createAdminClient();
     const { error } = await admin.from("student_lesson_progress").upsert(
       { student_id: user.id, lesson_key: body.lessonKey },

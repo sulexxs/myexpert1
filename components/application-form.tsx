@@ -111,7 +111,7 @@ export function ApplicationForm({
           .eq("status", "draft");
         if (error) throw error;
         setSubmitted(true);
-        setNotice("Your application details have been submitted. Continue below to complete the programme payment.");
+        setNotice("Your application details have been submitted. The current course preview is free and open to everyone.");
         router.refresh();
       } else {
         setNotice("Your application draft has been saved. You can return and finish it later.");
@@ -128,7 +128,7 @@ export function ApplicationForm({
       <div className="status-panel application-confirmation" role="status">
         <span className="section-label">APPLICATION RECEIVED</span>
         <h2>Your details are submitted.</h2>
-        <p>{notice || "Your application is on record. Continue below to complete the programme payment."}</p>
+        <p>{notice || "Your application is on record. You can open the free course preview while the programme is being developed."}</p>
       </div>
     );
   }

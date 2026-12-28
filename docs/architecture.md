@@ -24,7 +24,7 @@ Identity and roles: profiles, role grants.
 
 Admissions: the application form stores country, education background, English learning/teaching background and motivation. Applicant submissions remain separate from payment and course access. Programme payment is ₦20,000 NGN through Paystack. Checkout is created on the server, and callback/webhook confirmation is verified against the server-side Paystack API before enrolment is written.
 
-Course checkpoint: an optional 60-minute English preparation class followed by a required English readiness test. Students may skip the class and go directly to the test. Keep the question bank and answer keys private; attempts, answers and results are server-controlled. Verified payment unlocks course access; passing the test unlocks the teaching modules. It is not used to decide admission.
+Course checkpoint: an optional 60-minute English preparation class followed by an English readiness test. Students may skip the class and go directly to the test. Keep the question bank and answer keys private; attempts, answers and results are server-controlled. During the course preview, the classroom, Module 1 and checkpoint are open without payment, and the checkpoint does not gate Module 1. Reinstate the planned payment and checkpoint gates after the full course is ready. The checkpoint is not used to decide admission.
 
 Commerce: configurable programme pricing, payment orders, provider transactions, refunds and webhook events.
 
