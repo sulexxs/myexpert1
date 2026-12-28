@@ -165,6 +165,40 @@ h2{margin:12px 0;color:var(--navy);font:400 clamp(31px,3.25vw,45px)/1.2 var(--se
 .button-quiet:hover{background:#fffefa}
 .contact-list{display:grid;gap:12px;margin-top:20px}
 .contact-list a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold-deep);text-underline-offset:4px}
+.prep-preview-note{margin-top:0}
+.prep-class{display:grid;grid-template-columns:280px minmax(0,1fr);border:1px solid var(--line);background:#fff}
+.prep-sidebar{padding:24px 18px;border-right:1px solid var(--line);background:#fbfaf7}
+.prep-progress-copy{display:flex;justify-content:space-between;align-items:center;color:var(--navy);font-size:10px;font-weight:700;letter-spacing:1.5px}
+.prep-progress-copy strong{font-size:14px;letter-spacing:0}
+.prep-progress-track{height:5px;margin:13px 0 20px;background:#e7e3d8}
+.prep-progress-track span{display:block;height:100%;background:var(--gold-deep);transition:width .2s ease}
+.prep-lesson-list{display:grid;gap:6px;padding:0;margin:0;list-style:none}
+.prep-lesson-link{width:100%;display:flex;align-items:flex-start;gap:11px;padding:11px 9px;border:1px solid transparent;background:transparent;text-align:left;color:var(--ink);cursor:pointer}
+.prep-lesson-link.is-current{border-color:var(--line);background:#fff}
+.prep-lesson-number{flex:none;width:25px;height:25px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:#99762f;font-size:10px}
+.prep-lesson-link strong,.prep-lesson-link small{display:block}
+.prep-lesson-link strong{font-size:11px;line-height:1.4}
+.prep-lesson-link small{margin-top:4px;color:var(--muted);font-size:10px}
+.prep-main{min-width:0;padding:36px clamp(22px,5vw,64px) 42px}
+.prep-topline{display:flex;justify-content:space-between;gap:14px;color:#727b87;font-size:10px}
+.prep-topline span:first-child{color:#99762f;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.prep-main h2{margin:18px 0 13px;font-size:clamp(28px,3vw,39px)}
+.prep-explanation{max-width:650px;color:#526174;font-size:14px;line-height:1.85}
+.prep-practice{margin-top:28px;padding:24px;border:1px solid var(--line);background:#fbfaf7}
+.prep-practice h3{margin:10px 0 17px;color:var(--navy);font:400 21px/1.4 var(--serif)}
+.prep-choices{display:grid;gap:9px}
+.prep-choice{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #d8d5cd;background:#fff;text-align:left;color:#36465a;font-size:13px;line-height:1.5;cursor:pointer}
+.prep-choice:hover,.prep-choice.is-selected{border-color:#b78e38;background:#fffdf7}
+.prep-choice.is-correct{border-color:#78a27c;background:#f2faf3}
+.prep-choice.is-incorrect{border-color:#cc8781;background:#fff5f4}
+.prep-choice-marker{flex:none;width:25px;height:25px;display:grid;place-items:center;border:1px solid #d8d5cd;border-radius:50%;color:var(--navy);font-size:10px;font-weight:700}
+.prep-feedback{margin:15px 0 0;padding:12px 14px;font-size:12px;line-height:1.65}
+.prep-feedback.is-correct{border:1px solid #9bbda1;background:#f2faf3;color:#255732}
+.prep-feedback.is-incorrect{border:1px solid #dba3a0;background:#fff5f4;color:#842f29}
+.prep-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:19px}
+.prep-actions .button{cursor:pointer}
+.prep-actions .button:disabled{opacity:.45;cursor:not-allowed}
+.prep-back-link{margin:24px 0 0}
 @media(max-width:1000px){
  .page-wrap,.nav-wrap{width:calc(100% - 48px)}
  .nav-links{gap:17px}.nav-links>a,.login-link{font-size:11px}.nav-cta{gap:15px}.nav-apply{padding:0 13px}
@@ -198,5 +232,6 @@ h2{margin:12px 0;color:var(--navy);font:400 clamp(31px,3.25vw,45px)/1.2 var(--se
  .page-hero{padding:51px 20px 44px}.page-hero h1{font-size:clamp(40px,9vw,56px)}
  .page-hero>p{font-size:13px}.page-content{padding-top:39px;padding-bottom:50px}
  .content-grid{grid-template-columns:1fr}.info-table th,.info-table td{padding:10px;font-size:11px}.status-panel{padding:22px}
+ .prep-class{grid-template-columns:1fr}.prep-sidebar{padding:18px;border-right:0;border-bottom:1px solid var(--line)}.prep-lesson-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.prep-lesson-link{gap:7px;padding:8px 5px}.prep-lesson-link strong{font-size:10px}.prep-main{padding:24px 17px}.prep-practice{padding:17px}.prep-topline{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important}}
