@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "./icon";
 
-const links = [["/programme", "The programme"], ["/curriculum", "Curriculum"], ["/admissions", "Admissions"], ["/faqs", "FAQs"]];
+const links = [["/programme", "The programme"], ["/curriculum", "Curriculum"], ["/classroom", "Student classroom"], ["/admissions", "Admissions"], ["/faqs", "FAQs"]];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
