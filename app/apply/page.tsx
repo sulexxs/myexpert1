@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplicationForm } from "../../components/application-form";
-import { PaymentButton } from "../../components/payment-button";
 import { PageIntro } from "../../components/page-intro";
 import { createClient } from "../../lib/supabase/server";
 
@@ -15,12 +14,12 @@ export default async function ApplyPage() {
     return (
       <main>
         <PageIntro label="APPLY FOR ADMISSION" title="Your application begins with a secure account.">
-          Create an applicant account and submit your details. After verified payment, you can take an optional English preparation class or go directly to the required course check.
+          Create an applicant account and submit your details. The current course preview is free and open to everyone.
         </PageIntro>
         <section className="page-content page-wrap content-narrow">
           <div className="status-panel">
             <h2>Start with your applicant account</h2>
-            <p>Create an account and confirm your email to continue. Then complete your application details. After enrolment and verified payment, you can take the optional 60-minute preparation class before the required English readiness check.</p>
+            <p>Create an account and confirm your email if you want to save lesson progress or checkpoint results. You can also preview the available course materials without an account.</p>
             <div className="auth-actions">
               <Link className="button button-gold" href="/register?next=%2Fapply">Create an account <span aria-hidden="true">→</span></Link>
               <Link className="button button-quiet" href="/login?next=%2Fapply">I already have an account</Link>
@@ -38,7 +37,7 @@ export default async function ApplyPage() {
 
   const pageIntro = (
     <PageIntro label="ADMISSIONS · APPLICATION DETAILS" title="Tell us about yourself.">
-      Complete your application before moving to payment. Save a draft to return later, or submit these details when you are ready.
+      Complete your application details or save a draft. The course preview is free while the learning materials are being developed.
     </PageIntro>
   );
 
@@ -63,10 +62,6 @@ export default async function ApplyPage() {
     .limit(1)
     .maybeSingle();
 
-  const { data: enrolment } = application?.status === "submitted"
-    ? await supabase.from("student_enrolments").select("id").eq("student_id", user.id).eq("programme_id", programme.id).maybeSingle()
-    : { data: null };
-
   return (
     <main>
       {pageIntro}
@@ -87,24 +82,7 @@ export default async function ApplyPage() {
             }}
             programmeId={programme.id}
           />
-          {application?.status === "submitted" && (
-            <div className="payment-panel">
-              {enrolment ? (
-                <div className="status-panel application-confirmation" role="status">
-                  <span className="section-label">PAYMENT CONFIRMED</span>
-                  <h2>You’re enrolled.</h2>
-                  <p>Your ₦20,000 payment has been verified. We’ll continue setting up your learning classroom and English readiness check.</p>
-                </div>
-              ) : (
-                <>
-                  <span className="section-label">NEXT · PROGRAMME PAYMENT</span>
-                  <h2>Secure your course access.</h2>
-                  <p>Pay the ₦20,000 programme fee through Paystack. We verify the payment before recording your enrolment.</p>
-                  <PaymentButton applicationId={application.id} />
-                </>
-              )}
-            </div>
-          )}
+          {application?.status === "submitted" && <div className="payment-panel"><span className="section-label">COURSE PREVIEW OPEN</span><h2>Your learning materials are ready to preview.</h2><p>Payment is not required during this development preview. You can open the classroom now.</p><Link className="button button-gold" href="/classroom">Open the classroom <span aria-hidden="true">→</span></Link></div>}
         </div>
       </section>
     </main>

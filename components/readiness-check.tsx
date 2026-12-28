@@ -47,7 +47,7 @@ export function ReadinessCheck() {
     <span className="section-label">CHECKPOINT RESULT</span>
     <h2>{result.passed ? "You passed the English checkpoint." : "Keep practising and try again."}</h2>
     <p className="readiness-score">{result.score}<span> / {result.totalQuestions}</span></p>
-    <p>{result.passed ? "You met the 30/50 course checkpoint. Your classroom pathway is now open." : `You need at least ${result.passMark}/50 to move on to the teaching modules.`}</p>
+    <p>{result.passed ? "You met the 30/50 course checkpoint. The teaching module preview is open." : `You need at least ${result.passMark}/50 to pass this checkpoint.`}</p>
     <p className="readiness-disclaimer">This is a required course checkpoint, not an admission decision.</p>
     {result.passed && <a className="button button-gold" href="/classroom">Go to my classroom <span aria-hidden="true">→</span></a>}
     {!result.passed && <button className="button button-gold" onClick={start} disabled={busy}>{busy ? "Starting…" : "Start another attempt"}</button>}
@@ -55,9 +55,9 @@ export function ReadinessCheck() {
 
   if (!attemptId) return <div className="readiness-start">
     <div className="readiness-facts"><span><strong>50</strong> questions</span><span><strong>30/50</strong> to pass</span><span><strong>Course</strong> checkpoint</span></div>
-    <p>Take the optional <a href="/preparation">60-minute preparation class</a> first, or skip it and begin the checkpoint. Your course enrolment must be confirmed before you can start.</p>
+    <p>Take the optional <a href="/preparation">60-minute preparation class</a> first, or skip it and begin the checkpoint. Sign in to save your attempt and result.</p>
     {message && <p className="auth-message auth-error" role="alert">{message}</p>}
-    <button className="button button-gold" onClick={start} disabled={busy}>{busy ? "Checking course access…" : "Start English checkpoint"}</button>
+    <button className="button button-gold" onClick={start} disabled={busy}>{busy ? "Starting checkpoint…" : "Start English checkpoint"}</button>
   </div>;
 
   const question = questions[current];

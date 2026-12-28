@@ -37,15 +37,6 @@ export async function POST(request: Request) {
 
   try {
     const admin = createAdminClient();
-    const { data: enrolment, error: enrolmentError } = await admin
-      .from("student_enrolments")
-      .select("id, payment_verified_at")
-      .eq("student_id", user.id)
-      .not("payment_verified_at", "is", null)
-      .maybeSingle();
-    if (enrolmentError) return NextResponse.json({ error: "We could not confirm your course access. Please try again later." }, { status: 503 });
-    if (!enrolment) return NextResponse.json({ error: "This checkpoint opens after your course enrolment is confirmed." }, { status: 403 });
-
     const { data: attempt, error: attemptError } = await admin
       .from("readiness_attempts")
       .select("id, status")
