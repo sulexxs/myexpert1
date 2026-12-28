@@ -46,8 +46,8 @@ export default async function ClassroomPage() {
       <section className="page-hero"><span className="eyebrow"><span /> MYEXPERT STUDENT CLASSROOM</span><h1>Your learning pathway is open.</h1><p>You passed the English checkpoint with {passedAttempt.score}/50. Continue through the six modules in order and return to this page whenever you are ready.</p></section>
       <section className="page-content page-wrap">
         <div className="classroom-status"><span className="section-label">COURSE PROGRESS</span><strong>Checkpoint passed · {passedAttempt.score}/{passedAttempt.pass_mark}</strong></div>
-        <div className="classroom-grid">{modules.map(([number, title, week, description]) => <article className="classroom-card" key={number}><span className="module-number">{number}</span><span className="module-week">{week}</span><h2>{title}</h2><p>{description}</p><span className="classroom-coming">Module lessons are being prepared</span></article>)}</div>
-        <div className="notice">Your checkpoint result is saved to your student account. Interactive lessons, assignments and tutor feedback will be added to each module as the classroom is built.</div>
+        <div className="classroom-grid">{modules.map(([number, title, week, description]) => <article className="classroom-card" key={number}><span className="module-number">{number}</span><span className="module-week">{week}</span><h2>{title}</h2><p>{description}</p>{number === "01" ? <Link className="button button-gold" href="/classroom/module-1">Start Module 1 <span aria-hidden="true">→</span></Link> : <span className="classroom-coming">Module lessons are being prepared</span>}</article>)}</div>
+        <div className="notice">Your checkpoint result is saved. Module 1 now includes guided lessons and saved progress; the remaining module lessons and tutor feedback will be added in later stages.</div>
       </section>
     </main>;
   } catch {
