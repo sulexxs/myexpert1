@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CourseWelcome } from "../../components/course-welcome";
 
-export const metadata: Metadata = { title: "Student classroom" };
+export const metadata: Metadata = { title: "Course preview" };
 
 const modules = [
   ["01", "Teaching setup and equipment", "Week 1", "Prepare your teaching space, equipment, internet and lighting."],
@@ -17,6 +18,7 @@ export default function ClassroomPage() {
       <section className="page-hero"><span className="eyebrow"><span /> MYEXPERT COURSE PREVIEW</span><h1>Explore the learning pathway.</h1><p>The course preview is currently open to everyone. You can view available learning materials without payment or an English checkpoint.</p><div className="hero-actions"><Link className="button button-gold" href="/readiness-check">Try the English checkpoint <span aria-hidden="true">→</span></Link><Link className="button button-quiet" href="/preparation">Open the preparation class</Link></div></section>
       <section className="page-content page-wrap">
         <div className="notice"><strong>Free preview:</strong> Payment is paused while the course is being developed. Sign in if you want Module 1 progress saved to your account.</div>
+        <CourseWelcome />
         <div className="classroom-grid">{modules.map(([number, title, week, description]) => <article className="classroom-card" key={number}><span className="module-number">{number}</span><span className="module-week">{week}</span><h2>{title}</h2><p>{description}</p>{number === "01" ? <Link className="button button-gold" href="/classroom/module-1">Start Module 1 <span aria-hidden="true">→</span></Link> : <span className="classroom-coming">Module lessons are being prepared</span>}</article>)}</div>
         <div className="notice">Module 1, the preparation class and the English checkpoint are available to preview. Modules 2–6 are outlines and their lessons will be added in later stages.</div>
       </section>
