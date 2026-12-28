@@ -266,6 +266,15 @@ h2{margin:12px 0;color:var(--navy);font:400 clamp(31px,3.25vw,45px)/1.2 var(--se
 .module-one-sidebar{padding:24px 18px;border-right:1px solid var(--line);background:#fbfaf7}
 .module-one-main{min-width:0;padding:36px clamp(22px,5vw,64px) 42px}
 .module-one-main>h2{margin:18px 0 13px;font-size:clamp(28px,3vw,39px)}
+.module-one-deep-dive{display:grid;gap:0;margin:26px 0 5px;border-top:1px solid var(--line)}
+.module-one-content{padding:21px 0;border-bottom:1px solid var(--line)}
+.module-one-content h3{margin:0 0 9px;color:var(--navy);font:400 21px/1.35 var(--serif)}
+.module-one-content p,.module-one-content li{max-width:760px;color:#526174;font-size:13px;line-height:1.8}
+.module-one-content p{margin:8px 0}
+.module-one-content ul{display:grid;gap:8px;margin:12px 0 0;padding-left:20px}
+.module-one-content li{padding-left:3px}
+.module-one-scenario{margin-top:27px;padding-top:22px;border-top:1px solid var(--line)}
+.module-one-scenario h3{margin:10px 0 16px;color:var(--navy);font:400 20px/1.45 var(--serif)}
 .module-one-checklist{display:grid;gap:11px;margin-top:25px;padding-top:19px;border-top:1px solid var(--line)}
 .module-one-checklist h4{margin:0;color:var(--navy);font:400 19px var(--serif)}
 .module-one-checklist>p{margin:-5px 0 2px;color:#667183;font-size:11px;line-height:1.6}
@@ -314,6 +323,6 @@ h2{margin:12px 0;color:var(--navy);font:400 clamp(31px,3.25vw,45px)/1.2 var(--se
  .prep-class{grid-template-columns:1fr}.prep-sidebar{padding:18px;border-right:0;border-bottom:1px solid var(--line)}.prep-lesson-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.prep-lesson-link{gap:7px;padding:8px 5px}.prep-lesson-link strong{font-size:10px}.prep-main{padding:24px 17px}.prep-practice{padding:17px}.prep-topline{font-size:9px}
  .readiness-test,.readiness-start,.readiness-result{padding:20px 15px}.readiness-test-top{font-size:9px}.readiness-question-nav{align-items:stretch}.readiness-question-nav>span{width:100%;order:-1}.readiness-question-nav .button{flex:1;justify-content:center}.readiness-number-nav{gap:4px}.readiness-number-nav button{font-size:9px}
  .classroom-grid{grid-template-columns:1fr}.classroom-card{min-height:0}.course-welcome-card{grid-template-columns:1fr}.course-welcome-visual{min-height:190px}.course-welcome-copy{min-height:320px;padding:23px}
- .module-one{grid-template-columns:1fr}.module-one-sidebar{padding:18px;border-right:0;border-bottom:1px solid var(--line)}.module-one-main{padding:24px 17px}.module-one-nav .button{padding-inline:12px;font-size:10px}
+ .module-one{grid-template-columns:1fr}.module-one-sidebar{padding:18px;border-right:0;border-bottom:1px solid var(--line)}.module-one-main{padding:24px 17px}.module-one-content{padding:18px 0}.module-one-content p,.module-one-content li{font-size:12px}.module-one-nav .button{padding-inline:12px;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation:none!important}}
