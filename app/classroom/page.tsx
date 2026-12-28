@@ -20,7 +20,8 @@ export default function ClassroomPage() {
         <div className="notice"><strong>Free preview:</strong> Payment is paused while the course is being developed. Sign in if you want lesson progress saved to your account.</div>
         <CourseWelcome />
         <div className="classroom-grid">{modules.map(([number, title, week, description]) => <article className="classroom-card" key={number}><span className="module-number">{number}</span><span className="module-week">{week}</span><h2>{title}</h2><p>{description}</p><Link className="button button-gold" href={`/classroom/module-${Number(number)}`}>Start Module {Number(number)} <span aria-hidden="true">→</span></Link></article>)}</div>
-        <div className="notice">All six modules, the preparation class and the English checkpoint are open to preview. The final tutor grading and certificate workflows will be added as a later development stage.</div>
+        <div className="notice">All six modules, the preparation class and the English checkpoint are open to preview. Students can submit practice work in the assignment centre and read tutor feedback. Final completion rubrics and certificate generation are a later development stage.</div>
+        <div className="hero-actions"><Link className="button button-gold" href="/assignments">Open the assignment centre <span aria-hidden="true">→</span></Link></div>
       </section>
     </main>;
 }

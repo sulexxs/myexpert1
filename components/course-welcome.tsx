@@ -21,7 +21,7 @@ const guideSteps = [
   {
     label: "Keep your place",
     title: "Your preview is open. Sign in only if you want progress saved.",
-    text: "All six modules are open to preview without payment. When you sign in, completed lessons and checkpoint results can be saved to your account. Tutor grading and certificate workflows will be added in a later stage.",
+    text: "All six modules and assignments are open to preview without payment. When you sign in, completed lessons and assignment submissions can be saved to your account. Tutors can review work and leave feedback; final completion rubrics and certificate generation will come later.",
     action: "Go to the classroom",
     href: "/classroom",
   },
