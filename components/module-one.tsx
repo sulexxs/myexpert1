@@ -55,7 +55,7 @@ const lessons = [
   },
 ];
 
-export function ModuleOne() {
+export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
   const [active, setActive] = useState(0);
   const [completed, setCompleted] = useState<string[]>([]);
   const [choice, setChoice] = useState<number | null>(null);
@@ -69,6 +69,10 @@ export function ModuleOne() {
   const finishedCount = useMemo(() => lessons.filter((item) => completed.includes(item.key)).length, [completed]);
 
   useEffect(() => {
+    if (previewMode) {
+      setLoading(false);
+      return;
+    }
     let alive = true;
     fetch("/api/classroom/progress", { cache: "no-store" })
       .then(async (response) => {
@@ -79,7 +83,7 @@ export function ModuleOne() {
       .catch(() => { if (alive) setLoadError(true); })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
-  }, []);
+  }, [previewMode]);
 
   function selectLesson(index: number) {
     setActive(index);
@@ -90,6 +94,11 @@ export function ModuleOne() {
 
   async function markComplete() {
     if (!ready || saving) return;
+    if (previewMode) {
+      setCompleted((previous) => previous.includes(lesson.key) ? previous : [...previous, lesson.key]);
+      setMessage("Preview only. This lesson progress is not saved to a student account.");
+      return;
+    }
     setSaving(true);
     setMessage("");
     try {
@@ -110,6 +119,7 @@ export function ModuleOne() {
   }
 
   return <section className="module-one" aria-label="Module 1 lessons">
+    {previewMode && <div className="notice module-one-complete"><strong>Staff preview.</strong> Student payment and checkpoint requirements still apply. Progress here is temporary and will not be saved.</div>}
     <aside className="module-one-sidebar">
       <div className="prep-progress-copy"><span>MODULE PROGRESS</span><strong>{finishedCount}/{lessons.length}</strong></div>
       <div className="prep-progress-track" role="progressbar" aria-label="Module 1 progress" aria-valuemin={0} aria-valuemax={lessons.length} aria-valuenow={finishedCount}><span style={{ width: `${(finishedCount / lessons.length) * 100}%` }} /></div>
