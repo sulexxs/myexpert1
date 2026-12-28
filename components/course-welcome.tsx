@@ -13,15 +13,15 @@ const guideSteps = [
   },
   {
     label: "Learn by doing",
-    title: "Modules 1 and 2 combine clear explanations with practical steps.",
-    text: "Module 1 helps you prepare your teaching space and equipment. Module 2 builds your English and teaching foundations through grammar, pronunciation, language skills, lesson planning and classroom practice. Both include scenarios, feedback and activities.",
+    title: "Six modules take you from preparation to job applications.",
+    text: "Build your teaching setup, English foundations, introduction video and ESL CV. Then practise online platforms, deliver demonstration lessons, prepare applications and rehearse interviews. Each module includes explanations, scenarios, feedback and practical steps.",
     action: "Start Module 1",
     href: "/classroom/module-1",
   },
   {
     label: "Keep your place",
     title: "Your preview is open. Sign in only if you want progress saved.",
-    text: "You can read and try Modules 1 and 2 without payment. When you sign in, completed lessons and checkpoint results can be saved to your account. Modules 3–6 are still being developed.",
+    text: "All six modules are open to preview without payment. When you sign in, completed lessons and checkpoint results can be saved to your account. Tutor grading and certificate workflows will be added in a later stage.",
     action: "Go to the classroom",
     href: "/classroom",
   },

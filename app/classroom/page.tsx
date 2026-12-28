@@ -19,8 +19,8 @@ export default function ClassroomPage() {
       <section className="page-content page-wrap">
         <div className="notice"><strong>Free preview:</strong> Payment is paused while the course is being developed. Sign in if you want lesson progress saved to your account.</div>
         <CourseWelcome />
-        <div className="classroom-grid">{modules.map(([number, title, week, description]) => <article className="classroom-card" key={number}><span className="module-number">{number}</span><span className="module-week">{week}</span><h2>{title}</h2><p>{description}</p>{number === "01" ? <Link className="button button-gold" href="/classroom/module-1">Start Module 1 <span aria-hidden="true">→</span></Link> : number === "02" ? <Link className="button button-gold" href="/classroom/module-2">Start Module 2 <span aria-hidden="true">→</span></Link> : <span className="classroom-coming">Module lessons are being prepared</span>}</article>)}</div>
-        <div className="notice">Modules 1 and 2, the preparation class and the English checkpoint are available to preview. Modules 3–6 are outlines and their lessons will be added in later stages.</div>
+        <div className="classroom-grid">{modules.map(([number, title, week, description]) => <article className="classroom-card" key={number}><span className="module-number">{number}</span><span className="module-week">{week}</span><h2>{title}</h2><p>{description}</p><Link className="button button-gold" href={`/classroom/module-${Number(number)}`}>Start Module {Number(number)} <span aria-hidden="true">→</span></Link></article>)}</div>
+        <div className="notice">All six modules, the preparation class and the English checkpoint are open to preview. The final tutor grading and certificate workflows will be added as a later development stage.</div>
       </section>
     </main>;
 }

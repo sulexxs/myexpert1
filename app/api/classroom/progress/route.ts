@@ -4,7 +4,7 @@ import { createClient } from "../../../../lib/supabase/server";
 
 export const runtime = "nodejs";
 
-const moduleOneLessons = new Set([
+const publishedLessonKeys = new Set([
   "module-1-teaching-space",
   "module-1-essential-equipment",
   "module-1-internet-and-power",
@@ -16,6 +16,26 @@ const moduleOneLessons = new Set([
   "module-2-reading-writing",
   "module-2-lesson-planning",
   "module-2-classroom-management",
+  "module-3-purpose-audience",
+  "module-3-script-structure",
+  "module-3-on-camera-delivery",
+  "module-3-recording-quality",
+  "module-3-final-video",
+  "module-4-role-evidence",
+  "module-4-cv-structure",
+  "module-4-tailor-cvs",
+  "module-4-proofread-and-review",
+  "module-4-final-cvs",
+  "module-5-platform-readiness",
+  "module-5-classin-practice",
+  "module-5-zoom-meet-practice",
+  "module-5-interactive-demonstration",
+  "module-5-three-demonstrations",
+  "module-6-find-suitable-roles",
+  "module-6-application-writing",
+  "module-6-interview-preparation",
+  "module-6-contracts-and-payment",
+  "module-6-mock-interview-career-plan",
 ]);
 
 async function getStudent() {
@@ -45,7 +65,7 @@ export async function POST(request: Request) {
 
   let body: { lessonKey?: unknown };
   try { body = await request.json(); } catch { return NextResponse.json({ error: "The lesson update was not valid." }, { status: 400 }); }
-  if (typeof body.lessonKey !== "string" || !moduleOneLessons.has(body.lessonKey)) {
+  if (typeof body.lessonKey !== "string" || !publishedLessonKeys.has(body.lessonKey)) {
     return NextResponse.json({ error: "That lesson could not be found." }, { status: 400 });
   }
 
