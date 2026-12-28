@@ -232,13 +232,25 @@ h2{margin:12px 0;color:var(--navy);font:400 clamp(31px,3.25vw,45px)/1.2 var(--se
 .course-welcome-heading p{margin:0;color:#667183;font-size:13px;line-height:1.7}
 .course-welcome-card{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr);border:1px solid var(--line);background:#fff}
 .course-welcome-visual{position:relative;min-height:290px;overflow:hidden;background:var(--navy)}
-.course-welcome-visual:after{position:absolute;inset:0;content:"";background:linear-gradient(180deg,transparent 30%,rgba(10,28,50,.78))}
-.course-welcome-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.82}
+.course-welcome-visual:after{position:absolute;inset:0;content:"";background:radial-gradient(ellipse at 50% 42%,rgba(211,176,100,.2),transparent 43%),linear-gradient(180deg,transparent 42%,rgba(10,28,50,.88))}
+.welcome-orbit{position:absolute;left:50%;top:43%;width:188px;height:188px;border:1px solid rgba(232,199,130,.35);border-radius:50%;transform:translate(-50%,-50%);animation:welcome-orbit 14s linear infinite}
+.welcome-orbit-two{width:245px;height:245px;border-color:rgba(255,255,255,.13);animation-duration:22s;animation-direction:reverse}
+.welcome-scene-icon{position:absolute;z-index:1;left:50%;top:43%;display:grid;place-items:center;width:102px;height:102px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(255,255,255,.09);box-shadow:0 12px 45px rgba(0,0,0,.18);color:#f1d58e;font:500 43px/1 var(--serif);transform:translate(-50%,-50%);animation:welcome-float 3.5s ease-in-out infinite}
+.welcome-scene-lines{position:absolute;z-index:1;left:50%;top:43%;display:flex;align-items:center;gap:7px;transform:translate(-50%,76px)}
+.welcome-scene-lines i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.48);animation:welcome-pulse 1.5s ease-in-out infinite}
+.welcome-scene-lines i:nth-child(2){animation-delay:.2s}.welcome-scene-lines i:nth-child(3){animation-delay:.4s}
+.is-speaking .welcome-scene-icon{animation:welcome-float 1s ease-in-out infinite}
+@keyframes welcome-orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes welcome-float{50%{translate:0 -9px;box-shadow:0 18px 54px rgba(226,190,111,.2)}}
+@keyframes welcome-pulse{50%{opacity:1;transform:scale(1.45);background:#f1d58e}}
 .course-welcome-visual>span{position:absolute;z-index:1;left:24px;bottom:22px;color:white;font-size:10px;font-weight:700;letter-spacing:2px;line-height:1.7}
 .course-welcome-copy{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,4vw,42px)}
 .course-welcome-step{color:#96712c;font-size:10px;font-weight:700;letter-spacing:1.5px}
 .course-welcome-copy h3{max-width:580px;margin:14px 0 10px;color:var(--navy);font:400 clamp(24px,3vw,34px)/1.14 var(--serif)}
 .course-welcome-copy>p{max-width:620px;margin:0 0 20px;color:#566477;font-size:13px;line-height:1.8}
+.welcome-audio-controls{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin:0 0 18px}
+.welcome-audio-controls .button{cursor:pointer}
+.welcome-audio-controls>span{color:#748092;font-size:10px;line-height:1.5}
 .course-welcome-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:auto;padding-top:24px}
 .course-welcome-controls .button{padding:9px 12px;font-size:11px;cursor:pointer}
 .course-welcome-controls .button:disabled{opacity:.42;cursor:not-allowed}
@@ -304,4 +316,4 @@ h2{margin:12px 0;color:var(--navy);font:400 clamp(31px,3.25vw,45px)/1.2 var(--se
  .classroom-grid{grid-template-columns:1fr}.classroom-card{min-height:0}.course-welcome-card{grid-template-columns:1fr}.course-welcome-visual{min-height:190px}.course-welcome-copy{min-height:320px;padding:23px}
  .module-one{grid-template-columns:1fr}.module-one-sidebar{padding:18px;border-right:0;border-bottom:1px solid var(--line)}.module-one-main{padding:24px 17px}.module-one-nav .button{padding-inline:12px;font-size:10px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation:none!important}}
