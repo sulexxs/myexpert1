@@ -1,0 +1,61 @@
+import "server-only";
+
+export const READINESS_PASS_MARK = 30;
+
+export const READINESS_QUESTIONS = [
+  { id: "R01", section: "Grammar", prompt: "Choose the sentence with correct subject–verb agreement.", choices: ["The students studies every evening.", "The students study every evening.", "The students studying every evening.", "The students is study every evening."], answer: 1 },
+  { id: "R02", section: "Grammar", prompt: "Complete the sentence: ‘Musa ___ in Lagos since 2022.’", choices: ["lives", "lived", "has lived", "is live"], answer: 2 },
+  { id: "R03", section: "Grammar", prompt: "Choose the correct article: ‘She is ___ honest learner.’", choices: ["a", "an", "the", "no article"], answer: 1 },
+  { id: "R04", section: "Grammar", prompt: "Which sentence is in the simple past tense?", choices: ["They visit their tutor.", "They are visiting their tutor.", "They visited their tutor.", "They have visit their tutor."], answer: 2 },
+  { id: "R05", section: "Grammar", prompt: "Complete the sentence: ‘If it rains, we ___ indoors.’", choices: ["stayed", "will stay", "would stayed", "staying"], answer: 1 },
+  { id: "R06", section: "Grammar", prompt: "Choose the correct pronoun: ‘The manager spoke to Ada and ___.’", choices: ["I", "me", "my", "mine"], answer: 1 },
+  { id: "R07", section: "Grammar", prompt: "Which sentence uses the comparative form correctly?", choices: ["This route is more short.", "This route is shortest than that one.", "This route is shorter than that one.", "This route is most shorter."], answer: 2 },
+  { id: "R08", section: "Grammar", prompt: "Complete the sentence: ‘We ___ dinner when the lights went out.’", choices: ["were having", "have", "are have", "had have"], answer: 0 },
+  { id: "R09", section: "Grammar", prompt: "Choose the correct question form.", choices: ["Where you are going?", "Where are you going?", "Where going are you?", "Where you going are?"], answer: 1 },
+  { id: "R10", section: "Grammar", prompt: "Complete the sentence: ‘There ___ several books on the table.’", choices: ["is", "are", "was", "be"], answer: 1 },
+  { id: "R11", section: "Grammar", prompt: "Which sentence is correct?", choices: ["He doesn’t like noisy rooms.", "He don’t likes noisy rooms.", "He doesn’t likes noisy rooms.", "He not like noisy rooms."], answer: 0 },
+  { id: "R12", section: "Grammar", prompt: "Complete the sentence: ‘I have known her ___ five years.’", choices: ["since", "for", "during", "from"], answer: 1 },
+  { id: "R13", section: "Grammar", prompt: "Choose the correct possessive form: ‘The ___ uniforms are blue.’", choices: ["teacher's", "teachers", "teachers'", "teachers's"], answer: 2 },
+  { id: "R14", section: "Grammar", prompt: "Which sentence uses ‘fewer’ correctly?", choices: ["We have fewer time today.", "There are fewer chairs in this room.", "She made fewer progress.", "He needs fewer advice."], answer: 1 },
+  { id: "R15", section: "Grammar", prompt: "Complete the sentence: ‘The letter ___ yesterday.’", choices: ["sent", "was sent", "is send", "has send"], answer: 1 },
+  { id: "R16", section: "Grammar", prompt: "Choose the correct word: ‘The child did the exercise ___.’", choices: ["careful", "carefully", "carefulness", "more careful"], answer: 1 },
+  { id: "R17", section: "Grammar", prompt: "Which sentence uses a modal verb correctly?", choices: ["You should to rest.", "You should resting.", "You should rest.", "You should rests."], answer: 2 },
+  { id: "R18", section: "Grammar", prompt: "Complete the sentence: ‘Neither of the answers ___ correct.’", choices: ["are", "were", "is", "be"], answer: 2 },
+  { id: "R19", section: "Grammar", prompt: "Choose the correct conjunction: ‘She was tired, ___ she finished the task.’", choices: ["because", "but", "so that", "unless"], answer: 1 },
+  { id: "R20", section: "Grammar", prompt: "Which sentence is punctuated correctly?", choices: ["After class we, went home.", "After class, we went home.", "After, class we went home.", "After class we went, home."], answer: 1 },
+
+  { id: "R21", section: "Vocabulary", prompt: "In ‘The instructions were concise,’ what does ‘concise’ mean?", choices: ["Brief and clear", "Difficult to hear", "Very old", "Unrelated"], answer: 0 },
+  { id: "R22", section: "Vocabulary", prompt: "Choose the word closest in meaning to ‘assist.’", choices: ["Help", "Delay", "Hide", "Refuse"], answer: 0 },
+  { id: "R23", section: "Vocabulary", prompt: "A ‘reliable’ source is one that is ___.", choices: ["trustworthy", "expensive", "colourful", "temporary"], answer: 0 },
+  { id: "R24", section: "Vocabulary", prompt: "Choose the best word: ‘The new schedule is ___; it can change when needed.’", choices: ["flexible", "fragile", "formal", "familiar"], answer: 0 },
+  { id: "R25", section: "Vocabulary", prompt: "What does ‘observe’ mean in ‘Please observe the classroom rules’?", choices: ["Follow", "Forget", "Invent", "Translate"], answer: 0 },
+  { id: "R26", section: "Vocabulary", prompt: "Choose the opposite of ‘increase.’", choices: ["Improve", "Reduce", "Collect", "Include"], answer: 1 },
+  { id: "R27", section: "Vocabulary", prompt: "In ‘The room was spacious,’ the room was ___.", choices: ["large and open", "dark and silent", "newly painted", "very crowded"], answer: 0 },
+  { id: "R28", section: "Vocabulary", prompt: "Choose the best word: ‘Please ___ your answer with an example.’", choices: ["support", "remove", "borrow", "divide"], answer: 0 },
+  { id: "R29", section: "Vocabulary", prompt: "A ‘gradual’ change happens ___.", choices: ["little by little", "all at once", "by mistake", "only at night"], answer: 0 },
+  { id: "R30", section: "Vocabulary", prompt: "Choose the best meaning of ‘require.’", choices: ["Need", "Suggest", "Expect a gift", "Make smaller"], answer: 0 },
+
+  { id: "R31", section: "Reading", prompt: "Read: ‘Tariq set an alarm for 6:30 because his interview began at 8:00.’ Why did Tariq set an alarm?", choices: ["He wanted to practise music.", "He needed to prepare for an interview.", "He planned to meet a friend at night.", "He had lost his phone."], answer: 1 },
+  { id: "R32", section: "Reading", prompt: "Read: ‘The library closes at 6:00 p.m. on Fridays, one hour earlier than on other weekdays.’ When does it close on Friday?", choices: ["5:00 p.m.", "6:00 p.m.", "7:00 p.m.", "8:00 p.m."], answer: 1 },
+  { id: "R33", section: "Reading", prompt: "Read: ‘Amina watered the seedlings each morning. After several weeks, the first green leaves appeared.’ What happened after several weeks?", choices: ["The seedlings were moved indoors.", "The first leaves appeared.", "Amina stopped watering them.", "The garden was closed."], answer: 1 },
+  { id: "R34", section: "Reading", prompt: "Read: ‘The bus was delayed by traffic, so the meeting started fifteen minutes late.’ What caused the delay?", choices: ["A traffic problem", "A missing invitation", "A power cut", "A longer meeting"], answer: 0 },
+  { id: "R35", section: "Reading", prompt: "Read: ‘Nneka prefers printed notes, although she uses a tablet when travelling.’ Which statement is true?", choices: ["She never uses a tablet.", "She usually prefers printed notes.", "She travels every day.", "She dislikes taking notes."], answer: 1 },
+  { id: "R36", section: "Reading", prompt: "Read: ‘The shop offers free delivery for orders above ₦25,000. Smaller orders have a delivery charge.’ Which order qualifies for free delivery?", choices: ["₦10,000", "₦20,000", "₦25,000 exactly", "₦26,000"], answer: 3 },
+  { id: "R37", section: "Reading", prompt: "Read: ‘Before submitting the form, check that your phone number and email address are correct.’ What should you do before submitting?", choices: ["Check your contact details", "Print a second form", "Change your phone number", "Wait for a reply"], answer: 0 },
+  { id: "R38", section: "Reading", prompt: "Read: ‘Although the first lesson was challenging, Daniel reviewed his notes and understood the topic better the next day.’ What helped Daniel?", choices: ["Reviewing his notes", "Skipping the lesson", "Changing the topic", "Waiting a month"], answer: 0 },
+  { id: "R39", section: "Reading", prompt: "Read: ‘The community centre runs computer classes on Tuesdays and Thursdays. Registration is required.’ What must learners do?", choices: ["Register before attending", "Attend every weekday", "Bring a computer to keep", "Pay for a weekend class"], answer: 0 },
+  { id: "R40", section: "Reading", prompt: "Read: ‘Rain continued through the afternoon. The outdoor event moved into the hall, where guests could stay dry.’ Why was the event moved?", choices: ["The hall was larger", "It was raining", "The guests arrived early", "The event ended"], answer: 1 },
+
+  { id: "R41", section: "Language use", prompt: "Choose the best response: ‘Would you mind opening the window?’", choices: ["Not at all.", "Yes, the window is blue.", "I opened yesterday.", "No, I am a window."], answer: 0 },
+  { id: "R42", section: "Language use", prompt: "Which sentence is the clearest way to ask for repetition?", choices: ["Say again now.", "Could you please repeat that?", "You repeated what?", "Repeat you please."], answer: 1 },
+  { id: "R43", section: "Language use", prompt: "Choose the best transition: ‘The first plan was too costly. ___, we chose a simpler option.’", choices: ["Therefore", "For example", "Meanwhile", "Similarly"], answer: 0 },
+  { id: "R44", section: "Language use", prompt: "Which sentence gives a polite suggestion?", choices: ["You must take my book.", "Why you not study?", "You could review the notes before class.", "Review notes now, you."], answer: 2 },
+  { id: "R45", section: "Language use", prompt: "Choose the best way to clarify a meaning.", choices: ["Could you explain what you mean by ‘available’?", "Available is what?", "Explain you available.", "I am meaning available."], answer: 0 },
+  { id: "R46", section: "Language use", prompt: "Which sentence is most suitable for a formal email?", choices: ["Hey, send that thing.", "I am writing to ask for further information.", "Give me the info fast.", "What’s up with it?"], answer: 1 },
+  { id: "R47", section: "Language use", prompt: "Choose the best word to complete: ‘The lesson was engaging; ___, every learner took part.’", choices: ["as a result", "instead of", "even though", "unless"], answer: 0 },
+  { id: "R48", section: "Language use", prompt: "Which sentence expresses a possibility?", choices: ["She might join the study group later.", "She joined yesterday for sure.", "She always joins at noon.", "She has to join yesterday."], answer: 0 },
+  { id: "R49", section: "Language use", prompt: "Choose the best reply to: ‘Thank you for your help.’", choices: ["You’re welcome.", "You are thanking.", "Thank you are help.", "Welcome you are."], answer: 0 },
+  { id: "R50", section: "Language use", prompt: "Choose the sentence that best summarises: ‘Practising a little each day can build confidence over time.’", choices: ["Daily practice can gradually increase confidence.", "Confidence makes practice unnecessary.", "Only long lessons build confidence.", "Practice should happen once a year."], answer: 0 },
+] as const;
+
+export type ReadinessQuestion = (typeof READINESS_QUESTIONS)[number];
