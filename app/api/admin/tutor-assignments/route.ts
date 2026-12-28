@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 async function getAdministrator() {
   const user = await getSignedInUser();
   if (!user) return { error: NextResponse.json({ error: "Log in to manage tutor assignments." }, { status: 401 }) };
-  const roles = await getStaffRoles(user).catch(() => []);
+  const roles: string[] = await getStaffRoles(user).catch((): string[] => []);
   if (!roles.includes("admin") && !roles.includes("super_admin")) {
     return { error: NextResponse.json({ error: "Administrator access is required." }, { status: 403 }) };
   }
