@@ -10,6 +10,12 @@ const moduleOneLessons = new Set([
   "module-1-internet-and-power",
   "module-1-light-and-sound",
   "module-1-ready-to-teach",
+  "module-2-grammar-teaching",
+  "module-2-pronunciation-phonology",
+  "module-2-listening-speaking",
+  "module-2-reading-writing",
+  "module-2-lesson-planning",
+  "module-2-classroom-management",
 ]);
 
 async function getStudent() {

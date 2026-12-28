@@ -13,15 +13,15 @@ const guideSteps = [
   },
   {
     label: "Learn by doing",
-    title: "Module 1 is made of short lessons and practical steps.",
-    text: "Each lesson gives you a clear explanation, a quick question and a small activity to try in your own teaching setup. You can move between lessons at your own pace.",
+    title: "Modules 1 and 2 combine clear explanations with practical steps.",
+    text: "Module 1 helps you prepare your teaching space and equipment. Module 2 builds your English and teaching foundations through grammar, pronunciation, language skills, lesson planning and classroom practice. Both include scenarios, feedback and activities.",
     action: "Start Module 1",
     href: "/classroom/module-1",
   },
   {
     label: "Keep your place",
     title: "Your preview is open. Sign in only if you want progress saved.",
-    text: "You can read and try the available materials without payment. When you sign in, completed Module 1 lessons and checkpoint results can be saved to your account. The remaining module lessons are still being developed.",
+    text: "You can read and try Modules 1 and 2 without payment. When you sign in, completed lessons and checkpoint results can be saved to your account. Modules 3–6 are still being developed.",
     action: "Go to the classroom",
     href: "/classroom",
   },
