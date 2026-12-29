@@ -27,7 +27,7 @@ export async function GET() {
       console.error("[admin/staff] Account list could not be loaded", profileError ?? grantError ?? usersError);
       return NextResponse.json({ error: "Account details could not be loaded. Please refresh and try again." }, { status: 503 });
     }
-    const emailById = new Map((users?.users ?? []).map((user) => [user.id, user.email ?? ""]));
+    const emailById = new Map<string, string>((users?.users ?? []).map((user) => [user.id, user.email ?? ""] as const));
     const tutorIds = new Set((grants ?? []).filter((grant) => grant.role === "tutor").map((grant) => grant.user_id));
     return NextResponse.json({ currentUserId: access.user.id, accounts: (profiles ?? []).map((profile) => ({ ...profile, email: emailById.get(profile.id) ?? "", tutor: tutorIds.has(profile.id) })) }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
