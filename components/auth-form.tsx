@@ -7,9 +7,9 @@ import { createClient } from "../lib/supabase/client";
 
 type AuthFormProps = { mode: "login" | "register" };
 
-function getNextPath() {
+function getRequestedPath() {
   const next = new URLSearchParams(window.location.search).get("next");
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/apply";
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : null;
 }
 
 export function AuthForm({ mode }: AuthFormProps) {
@@ -38,7 +38,7 @@ export function AuthForm({ mode }: AuthFormProps) {
     try {
       const supabase = createClient();
       if (isRegister) {
-        const next = getNextPath();
+        const next = getRequestedPath() ?? "/apply";
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
@@ -63,9 +63,21 @@ export function AuthForm({ mode }: AuthFormProps) {
 
         setMessage("Check your email for a confirmation link. After confirming, you can sign in to continue your application.");
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
-        router.replace(getNextPath());
+        if (!data.user) throw new Error("We couldn’t confirm the signed-in account. Please try again.");
+        let destination = getRequestedPath();
+        if (!destination) {
+          try {
+            const { data: grants, error: grantsError } = await supabase.from("user_role_grants").select("role").eq("user_id", data.user.id);
+            if (grantsError) throw grantsError;
+            const roles = (grants ?? []).map((grant) => grant.role as string);
+            destination = roles.includes("admin") || roles.includes("super_admin") ? "/admin" : roles.includes("tutor") ? "/tutor/assignments" : "/apply";
+          } catch {
+            destination = "/apply";
+          }
+        }
+        router.replace(destination ?? "/apply");
         router.refresh();
       }
     } catch (error) {
