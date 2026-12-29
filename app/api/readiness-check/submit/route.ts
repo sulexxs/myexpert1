@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "../../../../lib/supabase/admin";
 import { createClient } from "../../../../lib/supabase/server";
-import { READINESS_PASS_MARK, READINESS_QUESTIONS } from "../../../../lib/readiness-check.server";
+import { READINESS_PASS_MARK } from "../../../../lib/readiness-check.server";
 
 export const runtime = "nodejs";
 
@@ -31,12 +31,11 @@ export async function POST(request: Request) {
     }
     answerMap.set(answer.questionId, Number(answer.choice));
   }
-  if (answerMap.size !== READINESS_QUESTIONS.length || READINESS_QUESTIONS.some((question) => !answerMap.has(question.id))) {
-    return NextResponse.json({ error: "Please answer all 50 questions before submitting." }, { status: 400 });
-  }
-
   try {
     const admin = createAdminClient();
+    const { data: questions, error: questionsError } = await admin.from("readiness_question_bank").select("id, correct_choice").eq("is_active", true).order("id");
+    if (questionsError || !questions || questions.length !== 50) return NextResponse.json({ error: "The checkpoint question bank is unavailable. Please try again later." }, { status: 503 });
+    if (answerMap.size !== questions.length || questions.some((question) => !answerMap.has(question.id))) return NextResponse.json({ error: "Please answer all 50 questions before submitting." }, { status: 400 });
     const { data: attempt, error: attemptError } = await admin
       .from("readiness_attempts")
       .select("id, status")
@@ -47,9 +46,9 @@ export async function POST(request: Request) {
     if (!attempt) return NextResponse.json({ error: "This checkpoint attempt was not found. Start a new attempt." }, { status: 404 });
     if (attempt.status !== "started") return NextResponse.json({ error: "This checkpoint attempt has already been submitted." }, { status: 409 });
 
-    const responses = READINESS_QUESTIONS.map((question) => {
+    const responses = questions.map((question) => {
       const choice = answerMap.get(question.id)!;
-      return { questionId: question.id, choice, isCorrect: choice === question.answer };
+      return { questionId: question.id, choice, isCorrect: choice === question.correct_choice };
     });
     const score = responses.filter((response) => response.isCorrect).length;
     const passed = score >= READINESS_PASS_MARK;
@@ -61,7 +60,7 @@ export async function POST(request: Request) {
     });
     if (submitError) return NextResponse.json({ error: "We could not save your checkpoint result. Please try submitting again." }, { status: 503 });
 
-    return NextResponse.json({ score, totalQuestions: READINESS_QUESTIONS.length, passMark: READINESS_PASS_MARK, passed });
+    return NextResponse.json({ score, totalQuestions: questions.length, passMark: READINESS_PASS_MARK, passed });
   } catch {
     return NextResponse.json({ error: "The checkpoint is temporarily unavailable." }, { status: 503 });
   }
