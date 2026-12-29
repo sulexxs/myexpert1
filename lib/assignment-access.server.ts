@@ -10,8 +10,11 @@ export async function getSignedInUser() {
 }
 
 export async function getStaffRoles(user: User) {
-  const admin = createAdminClient();
-  const { data, error } = await admin.from("user_role_grants").select("role").eq("user_id", user.id);
+  // Users are allowed to read their own role grants through the signed-in
+  // Supabase session. Keep this check independent of the service-role key,
+  // which is only needed below for privileged assignment data operations.
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("user_role_grants").select("role").eq("user_id", user.id);
   if (error) throw error;
   return (data ?? []).map((row) => row.role as string).filter((role) => ["tutor", "admin", "super_admin"].includes(role));
 }
