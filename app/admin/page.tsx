@@ -26,11 +26,12 @@ export default async function AdminDashboardPage() {
       <div className="admin-dashboard-heading"><div><span className="section-label">MYEXPERT ADMINISTRATION</span><h2>Choose a workspace.</h2><p>Your administrator sign-in is active. Open a tool below to manage tutor reviews or preview the learner experience.</p></div><span className="admin-role-badge">Administrator</span></div>
       <div className="admin-dashboard-grid">
         <Link className="admin-dashboard-card" href="/admin/tutor-assignments"><span className="section-label">TUTOR MANAGEMENT</span><h3>Assign tutors</h3><p>Connect tutors to learners and manage existing assignments.</p><span className="admin-dashboard-action">Open tutor assignments <span aria-hidden="true">→</span></span></Link>
+        <Link className="admin-dashboard-card" href="/admin/staff"><span className="section-label">ACCOUNT ACCESS</span><h3>Manage tutor access</h3><p>Give an existing academy account tutor access or remove that role.</p><span className="admin-dashboard-action">Open staff access <span aria-hidden="true">→</span></span></Link>
         <Link className="admin-dashboard-card" href="/tutor/assignments"><span className="section-label">ASSESSMENT CENTRE</span><h3>Review submitted work</h3><p>Open the tutor workspace to review submissions and give feedback.</p><span className="admin-dashboard-action">Open review workspace <span aria-hidden="true">→</span></span></Link>
         <Link className="admin-dashboard-card" href="/classroom"><span className="section-label">LEARNER EXPERIENCE</span><h3>Preview the classroom</h3><p>See the current course modules and interactive learning materials as a learner.</p><span className="admin-dashboard-action">Open classroom preview <span aria-hidden="true">→</span></span></Link>
         <Link className="admin-dashboard-card" href="/readiness-check"><span className="section-label">ENGLISH CHECKPOINT</span><h3>Preview the readiness check</h3><p>Review the English checkpoint that learners take before moving into the course modules.</p><span className="admin-dashboard-action">Open checkpoint <span aria-hidden="true">→</span></span></Link>
       </div>
-      <p className="admin-dashboard-note">Course editing, question-bank management, account controls, reports, and certificate management are not available in this workspace yet. The course preview remains open for review while those tools are built.</p>
+      <p className="admin-dashboard-note">Course editing, question-bank management, student account controls, reports, and certificate management are still being built. The course preview remains open for review while those tools are developed.</p>
     </section>
   </main>;
 }

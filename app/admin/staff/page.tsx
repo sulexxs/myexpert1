@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { PageIntro } from "../../../components/page-intro";
+import { AdminStaffAccess } from "../../../components/admin-staff-access";
+import { getSignedInUser, getStaffRoles } from "../../../lib/assignment-access.server";
+
+export const metadata: Metadata = { title: "Manage tutor access" };
+
+export default async function AdminStaffPage() {
+  const user = await getSignedInUser();
+  if (!user) redirect("/login?next=%2Fadmin%2Fstaff");
+  const roles = await getStaffRoles(user).catch(() => []);
+  const allowed = roles.includes("admin") || roles.includes("super_admin");
+
+  return <main>
+    <PageIntro label="ACADEMY ADMIN" title="Manage tutor access.">Choose which existing accounts can review student work.</PageIntro>
+    <section className="page-content page-wrap">
+      {allowed ? <AdminStaffAccess /> : <div className="status-panel content-narrow"><h2>Administrator access required</h2><p>Sign in with an academy administrator account to manage staff access.</p></div>}
+    </section>
+  </main>;
+}
