@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Manage tutor access" };
 export default async function AdminStaffPage() {
   const user = await getSignedInUser();
   if (!user) redirect("/login?next=%2Fadmin%2Fstaff");
-  const roles = await getStaffRoles(user).catch(() => []);
+  const roles: string[] = await getStaffRoles(user).catch((): string[] => []);
   const allowed = roles.includes("admin") || roles.includes("super_admin");
 
   return <main>
