@@ -5,6 +5,7 @@ import { createClient } from "../../../../lib/supabase/server";
 export const runtime = "nodejs";
 
 const publishedLessonKeys = new Set([
+  "module-1-introduction",
   "module-1-teaching-space",
   "module-1-essential-equipment",
   "module-1-internet-and-power",

@@ -94,7 +94,7 @@ const lessons: Lesson[] = [
 ];
 
 export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1);
   const [completed, setCompleted] = useState<string[]>([]);
   const [choice, setChoice] = useState<number | null>(null);
   const [scenarioChoice, setScenarioChoice] = useState<number | null>(null);
@@ -103,12 +103,23 @@ export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [loadError, setLoadError] = useState(false);
-  const lesson = lessons[active];
+  const isIntroduction = active === -1;
+  const lesson = lessons[Math.max(0, active)];
   const ready = choice === lesson.answer && scenarioChoice === lesson.scenario.answer && checked.slice(0, lesson.practice.length).every(Boolean);
-  const finishedCount = useMemo(() => lessons.filter((item) => completed.includes(item.key)).length, [completed]);
+  const finishedCount = useMemo(() => lessons.filter((item) => completed.includes(item.key)).length + Number(completed.includes("module-1-introduction")), [completed]);
 
   useEffect(() => {
-    if (previewMode) { setLoading(false); return; }
+    if (previewMode) {
+      try {
+        const saved = window.localStorage.getItem("myexpert-preview-module-1-progress");
+        if (saved) {
+          const parsed: unknown = JSON.parse(saved);
+          if (Array.isArray(parsed)) setCompleted(parsed.filter((key): key is string => typeof key === "string"));
+        }
+      } catch { /* Preview progress is optional when browser storage is unavailable. */ }
+      setLoading(false);
+      return;
+    }
     let alive = true;
     fetch("/api/classroom/progress", { cache: "no-store" })
       .then(async (response) => { const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Could not load progress"); if (alive) setCompleted(Array.isArray(payload.completedLessons) ? payload.completedLessons : []); })
@@ -121,28 +132,61 @@ export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
     setActive(index); setChoice(null); setScenarioChoice(null); setChecked([false, false, false, false]); setMessage("");
   }
 
-  async function markComplete() {
-    if (!ready || saving) return;
-    if (previewMode) { setCompleted((previous) => previous.includes(lesson.key) ? previous : [...previous, lesson.key]); setMessage("Preview only. This lesson progress is not saved to a student account."); return; }
+  function updateCompleted(key: string) {
+    setCompleted((previous) => {
+      const next = previous.includes(key) ? previous : [...previous, key];
+      if (previewMode) {
+        try { window.localStorage.setItem("myexpert-preview-module-1-progress", JSON.stringify(next)); } catch { /* Keep the visible session progress even without storage. */ }
+      }
+      return next;
+    });
+  }
+
+  async function markKeyComplete(key: string) {
+    if (completed.includes(key) || saving) return;
+    if (previewMode) {
+      updateCompleted(key);
+      setMessage(key === "module-1-introduction" ? "Introduction complete. Your preview progress is saved in this browser." : "Preview only. Your progress is saved in this browser.");
+      return;
+    }
     setSaving(true); setMessage("");
     try {
-      const response = await fetch("/api/classroom/progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lessonKey: lesson.key }) });
+      const response = await fetch("/api/classroom/progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lessonKey: key }) });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Progress could not be saved.");
-      setCompleted((previous) => previous.includes(lesson.key) ? previous : [...previous, lesson.key]); setMessage("Lesson complete. Your progress is saved to your account.");
+      updateCompleted(key);
+      setMessage(key === "module-1-introduction" ? "Introduction complete. Your progress is saved to your account." : "Lesson complete. Your progress is saved to your account.");
     } catch (error) { setMessage(error instanceof Error ? error.message : "Progress could not be saved. Please try again."); }
     finally { setSaving(false); }
   }
 
+  async function markComplete() {
+    if (!ready || saving) return;
+    await markKeyComplete(lesson.key);
+  }
+
   return <section className="module-one" aria-label="Module 1 lessons">
-    {previewMode && <div className="notice module-one-complete"><strong>Free course preview.</strong> You can work through the lessons without payment. Sign in to save your progress.</div>}
-    <aside className="module-one-sidebar">
-      <div className="prep-progress-copy"><span>MODULE PROGRESS</span><strong>{finishedCount}/{lessons.length}</strong></div>
-      <div className="prep-progress-track" role="progressbar" aria-label="Module 1 progress" aria-valuemin={0} aria-valuemax={lessons.length} aria-valuenow={finishedCount}><span style={{ width: `${(finishedCount / lessons.length) * 100}%` }} /></div>
-      <ol className="prep-lesson-list">{lessons.map((item, index) => <li key={item.key}><button type="button" className={`prep-lesson-link ${active === index ? "is-current" : ""}`} aria-current={active === index ? "step" : undefined} onClick={() => selectLesson(index)}><span className="prep-lesson-number">{completed.includes(item.key) ? "✓" : String(index + 1).padStart(2, "0")}</span><span><strong>{item.title}</strong><small>{item.time}{completed.includes(item.key) ? " · Complete" : ""}</small></span></button></li>)}</ol>
+    {previewMode && <div className="notice module-one-preview-notice"><strong>Free course preview.</strong> You can work through lessons without payment. Preview progress stays in this browser; sign in to save it to your account.</div>}
+    <aside className="module-one-sidebar" aria-label="Module 1 navigation and progress">
+      <div className="prep-progress-copy"><span>MODULE PROGRESS</span><strong>{finishedCount}/6</strong></div>
+      <div className="prep-progress-track" role="progressbar" aria-label="Module 1 progress" aria-valuemin={0} aria-valuemax={6} aria-valuenow={finishedCount}><span style={{ width: `${(finishedCount / 6) * 100}%` }} /></div>
+      <ol className="prep-lesson-list">
+        <li><button type="button" className={`prep-lesson-link ${isIntroduction ? "is-current" : ""}`} aria-current={isIntroduction ? "step" : undefined} onClick={() => { setActive(-1); setMessage(""); }}><span className={`prep-lesson-number ${completed.includes("module-1-introduction") ? "is-complete" : ""}`}>{completed.includes("module-1-introduction") ? "✓" : "▶"}</span><span><strong>Module 1 introduction video</strong><small>{completed.includes("module-1-introduction") ? "Complete" : "Watch before the lessons"}</small></span></button></li>
+        {lessons.map((item, index) => <li key={item.key}><button type="button" className={`prep-lesson-link ${active === index ? "is-current" : ""}`} aria-current={active === index ? "step" : undefined} onClick={() => selectLesson(index)}><span className={`prep-lesson-number ${completed.includes(item.key) ? "is-complete" : ""}`}>{completed.includes(item.key) ? "✓" : String(index + 1).padStart(2, "0")}</span><span><strong>{item.title}</strong><small>{item.time}{completed.includes(item.key) ? " · Complete" : ""}</small></span></button></li>)}
+      </ol>
     </aside>
     <div className="module-one-main">
-      <div className="prep-topline"><span>LESSON {String(active + 1).padStart(2, "0")} OF {lessons.length}</span><span>{lesson.time}</span></div>
+      {isIntroduction ? <section className="module-one-intro-video" aria-labelledby="module-one-intro-heading">
+        <div className="prep-topline"><span>MODULE 1 · BEFORE YOU BEGIN</span><span>Introduction video</span></div>
+        <h2 id="module-one-intro-heading">Welcome to Teaching setup and equipment</h2>
+        <p>Watch this introduction, then use the lesson list to work through each sub-module. You can pause, replay, or adjust the volume at any time.</p>
+        <video controls playsInline preload="metadata" aria-label="Introduction video for Module 1: Teaching setup and equipment" onEnded={() => { void markKeyComplete("module-1-introduction"); }}>
+          <source src="/videos/module-1-introduction.mp4" type="video/mp4" />
+          Your browser does not support video playback.
+        </video>
+        <div className="module-one-actions"><p className="module-one-save-state" role="status">{message || (completed.includes("module-1-introduction") ? "Introduction complete. You can replay it or choose a lesson." : "When you finish watching, this introduction will be marked complete in the sidebar.")}</p><button className="button button-quiet" type="button" onClick={() => selectLesson(0)}>Start the first lesson →</button></div>
+      </section> : <>
+      <div className="prep-topline"><span>SUB-MODULE {String(active + 1).padStart(2, "0")} OF 5</span><span>{lesson.time}</span></div>
       <h2>{lesson.title}</h2>
       <p className="prep-explanation">{lesson.intro}</p>
       <div className="module-one-deep-dive">{lesson.sections.map((section) => <section className="module-one-content" key={section.heading}><h3>{section.heading}</h3>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.points && <ul>{section.points.map((point) => <li key={point}>{point}</li>)}</ul>}</section>)}</div>
@@ -155,8 +199,9 @@ export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
         <div className="module-one-checklist"><h4>Your action plan</h4><p>Complete these real actions. You can return to the lesson if you need a reminder.</p>{lesson.practice.map((item, index) => <label key={item}><input type="checkbox" checked={checked[index]} onChange={(event) => { const next = [...checked]; next[index] = event.target.checked; setChecked(next); setMessage(""); }} /><span>{item}</span></label>)}</div>
       </section>
       <div className="module-one-actions"><p className="module-one-save-state" role="status">{loading ? "Loading your saved progress…" : loadError ? "Your lesson is available, but saved progress could not be loaded. Refresh this page to try again." : message || (completed.includes(lesson.key) ? "This lesson is saved as complete." : "Answer both questions and complete the action plan to mark this lesson complete.")}</p><button className="button button-gold" type="button" disabled={!ready || saving || loading} onClick={markComplete}>{saving ? "Saving…" : completed.includes(lesson.key) ? "Save lesson again" : "Mark lesson complete"}</button></div>
-      {finishedCount === lessons.length && <div className="notice module-one-complete"><strong>Module 1 complete.</strong> You have completed all five teaching setup lessons. {previewMode ? "This preview progress is temporary." : "Your progress is saved to your account."}</div>}
+      {finishedCount === 6 && <div className="notice module-one-complete"><strong>Module 1 complete.</strong> You have watched the introduction and completed all five teaching setup lessons. {previewMode ? "Your preview progress is saved in this browser." : "Your progress is saved to your account."}</div>}
       <nav className="module-one-nav" aria-label="Lesson navigation"><button type="button" className="button button-quiet" disabled={active === 0} onClick={() => selectLesson(active - 1)}>← Previous lesson</button><button type="button" className="button button-quiet" disabled={active === lessons.length - 1} onClick={() => selectLesson(active + 1)}>Next lesson →</button></nav>
+      </>}
     </div>
   </section>;
 }
