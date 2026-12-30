@@ -8,6 +8,7 @@ type Lesson = {
   question: string; choices: string[]; answer: number; rationale: string[];
   scenario: { prompt: string; choices: string[]; answer: number; feedback: string[] };
   practice: string[];
+  video?: { id: string; title: string };
 };
 
 const lessons: Lesson[] = [
@@ -106,22 +107,64 @@ const lessons: Lesson[] = [
       feedback: ["Good. Asking the learner to demonstrate the first step checks the task directly and respectfully.", "The problem may be the instruction, not the learner’s attitude. Make the task clearer first.", "Repeating a vague check does not reveal whether the learner knows the next action."] },
     practice: ["Write a three-step instruction for one short online activity", "Create one ICQ about the task and one CCQ about a language meaning", "Plan one support for a quiet learner and one calm response to a connection interruption"],
   },
+  {
+    key: "module-2-tefl-certificate", title: "Understand TEFL training and certificates", time: "12 minutes",
+    intro: "TEFL means Teaching English as a Foreign Language. Speaking English well is a valuable starting point, but teaching English is a separate professional skill. A TEFL course can help you practise lesson planning, grammar explanation, classroom management, feedback, and learner support. A certificate records course completion; it does not by itself guarantee a job or mean that every employer will accept the same provider.",
+    sections: [
+      { heading: "Know what a TEFL certificate represents", paragraphs: ["A TEFL certificate shows that you completed a particular training course and its assessments. Before enrolling anywhere, check the provider, course content, study hours, assessment rules, fees, certificate name, and how the certificate can be verified. Employers set their own requirements, so read actual job adverts and ask the employer which qualifications it accepts. MyExpert’s own completion certificate is separate from a TEFL certificate issued by another provider.", "Do not use a certificate title you have not earned, and do not assume that a free online course is automatically recognised by every school. Save the provider’s completion record and certificate in a secure place, and describe it accurately on your CV."] },
+      { heading: "Study consistently and keep evidence", paragraphs: ["A steady routine is easier to maintain than trying to complete everything at once. Pick a realistic study time, take brief notes in your own words, complete the provider’s quizzes, and revisit topics you miss. Keep copies of your work and the final certificate, but protect personal information and follow the provider’s account and privacy instructions.", "The training becomes useful when you apply it. After studying a topic, plan a short activity, teach it to a willing colleague, and ask for specific feedback on your objective, explanation, learner practice, and feedback. Keep improving your teaching evidence alongside the certificate."] },
+      { heading: "Explore a course provider carefully", paragraphs: ["The course provider named in the supplied lesson write-up is TeacherRecord. Its website is teacherrecord.com. Review its current course terms and requirements directly before creating an account or relying on a course for employment. Course availability, fees, conditions, and recognition can change.", "The walkthrough video below is embedded in this lesson so you can watch it without leaving MyExpert. You can pause it and return to the lesson text at any time."] },
+    ],
+    question: "What does a TEFL certificate most directly show?",
+    choices: ["That you completed a particular course and its assessments", "That every school must hire you", "That speaking English automatically qualifies you to teach"], answer: 0,
+    rationale: ["Correct. A certificate documents completion of the issuing provider’s course; employers still set their own requirements.", "No certificate guarantees employment. Check the requirements of each employer.", "Language ability helps, while teaching requires additional knowledge and practice."],
+    scenario: { prompt: "You find a free TEFL course online and want to list it on your CV. What should you do first?", choices: ["Check the provider, course content, assessment, certificate details, and the requirements of roles you want", "Call it an accredited qualification without checking", "Assume every employer accepts it because it is free"], answer: 0,
+      feedback: ["Good. Verify the details and describe exactly what you completed.", "Never claim accreditation or recognition without evidence from the relevant organisation.", "Employers decide what they accept; cost alone does not establish recognition."] },
+    practice: ["Open the course-provider link and note two details you would verify before enrolling", "Write one accurate CV sentence that distinguishes course completion from guaranteed employment", "Choose a weekly study slot and one teaching skill you will practise after a lesson"],
+    video: { id: "3suUOGX-aQU", title: "TeacherRecord course navigation walkthrough" },
+  },
 ];
 
+const finalQuestions: { question: string; choices: string[]; answer: number }[] = [
+  { question: "Before teaching a grammar point, what should you identify?", choices: ["Its form, meaning, and communicative use", "Only the grammar label", "How many slides you can show"], answer: 0 },
+  { question: "Which question is a useful concept check for ‘She has worked here for three years’?", choices: ["Do you understand the present perfect?", "Did she start three years ago, and does she still work here?", "Can you spell ‘present perfect’?"], answer: 1 },
+  { question: "What is a minimal pair?", choices: ["Two long sentences with the same meaning", "A grammar rule and its exception", "Two words differing by one sound and having different meanings, such as ship and sheep"], answer: 2 },
+  { question: "What is the main aim of pronunciation teaching?", choices: ["Make every learner adopt one accent", "Help learners communicate clearly and confidently while respecting identity", "Correct every sound immediately"], answer: 1 },
+  { question: "How should a listening lesson usually begin?", choices: ["Give a clear purpose, then move from main idea to useful details", "Ask learners to memorise the full script", "Translate every word before they listen"], answer: 0 },
+  { question: "During a fluency activity, what is usually helpful?", choices: ["Interrupt after every grammar error", "Take notes and discuss selected feedback after the learner finishes", "Avoid feedback altogether"], answer: 1 },
+  { question: "Which sequence best describes a writing process?", choices: ["Proofread, submit, then decide the purpose", "Copy a model without changing it", "Plan, draft, receive feedback, revise, and proofread"], answer: 2 },
+  { question: "Which lesson outcome is observable?", choices: ["The learner can describe three finished events using regular past-tense verbs", "The learner understands all English grammar", "The teacher talks about past tense for fifteen minutes"], answer: 0 },
+  { question: "What is the difference between a CCQ and an ICQ?", choices: ["A CCQ checks spelling; an ICQ checks pronunciation", "A CCQ checks language meaning; an ICQ checks what the learner should do", "They are two names for the same test"], answer: 1 },
+  { question: "A learner is quiet after an open question. What is a supportive next move?", choices: ["Assume the learner is lazy", "End the lesson immediately", "Give thinking time and offer a small scaffold, such as two choices or a sentence starter"], answer: 2 },
+];
+
+function optionOrder(correctIndex: number, desiredPosition: number) {
+  const otherOptions = [0, 1, 2].filter((index) => index !== correctIndex);
+  const order = [...otherOptions];
+  order.splice(desiredPosition, 0, correctIndex);
+  return order;
+}
+
 export function ModuleTwo({ previewMode = false }: { previewMode?: boolean }) {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1);
   const [completed, setCompleted] = useState<string[]>([]);
   const [choice, setChoice] = useState<number | null>(null);
   const [scenarioChoice, setScenarioChoice] = useState<number | null>(null);
   const [checked, setChecked] = useState<boolean[]>(Array(3).fill(false));
+  const [finalAnswers, setFinalAnswers] = useState<number[]>(Array(finalQuestions.length).fill(-1));
+  const [finalScore, setFinalScore] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [loadError, setLoadError] = useState(false);
   const autoCompletionAttempted = useRef(new Set<string>());
-  const lesson = lessons[active];
+  const isIntroduction = active === -1;
+  const isFinalTest = active === lessons.length;
+  const lesson = lessons[Math.min(Math.max(active, 0), lessons.length - 1)];
   const ready = choice === lesson.answer && scenarioChoice === lesson.scenario.answer && checked.every(Boolean);
-  const finishedCount = useMemo(() => lessons.filter((item) => completed.includes(item.key)).length, [completed]);
+  const finishedCount = useMemo(() => lessons.filter((item) => completed.includes(item.key)).length + Number(completed.includes("module-2-introduction")) + Number(completed.includes("module-2-final-test")), [completed]);
+  const totalItems = lessons.length + 2;
+  const progressPercent = Math.round((finishedCount / totalItems) * 100);
 
   useEffect(() => {
     if (previewMode) { setLoading(false); return; }
@@ -129,51 +172,67 @@ export function ModuleTwo({ previewMode = false }: { previewMode?: boolean }) {
     fetch("/api/classroom/progress", { cache: "no-store" }).then(async (response) => {
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Could not load progress");
-      if (alive) setCompleted(Array.isArray(payload.completedLessons) ? payload.completedLessons.filter((key: string) => lessons.some((item) => item.key === key)) : []);
+      if (alive) setCompleted(Array.isArray(payload.completedLessons) ? payload.completedLessons.filter((key: string) => lessons.some((item) => item.key === key) || key === "module-2-introduction" || key === "module-2-final-test") : []);
     }).catch(() => { if (alive) setLoadError(true); }).finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, [previewMode]);
 
   function selectLesson(index: number) { setActive(index); setChoice(null); setScenarioChoice(null); setChecked(Array(3).fill(false)); setMessage(""); }
-  async function markComplete() {
-    if (!ready || saving) return;
-    if (previewMode) { setCompleted((previous) => previous.includes(lesson.key) ? previous : [...previous, lesson.key]); setMessage("Preview only. This lesson progress is not saved to a student account."); return; }
+  function updateCompleted(key: string) { setCompleted((previous) => previous.includes(key) ? previous : [...previous, key]); }
+  async function markKeyComplete(key: string) {
+    if (completed.includes(key) || saving) return;
+    if (previewMode) { updateCompleted(key); setMessage("Preview only. Your progress is saved in this browser."); return; }
     setSaving(true); setMessage("");
     try {
-      const response = await fetch("/api/classroom/progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lessonKey: lesson.key }) });
+      const response = await fetch("/api/classroom/progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lessonKey: key }) });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Progress could not be saved.");
-      setCompleted((previous) => previous.includes(lesson.key) ? previous : [...previous, lesson.key]); setMessage("Lesson complete. Your progress is saved to your account.");
+      updateCompleted(key); setMessage(key === "module-2-introduction" ? "Introduction complete. Your progress is saved to your account." : "Progress saved to your account.");
     } catch (error) { setMessage(error instanceof Error ? error.message : "Progress could not be saved. Please try again."); }
     finally { setSaving(false); }
   }
+  async function markComplete() { if (ready && !saving) await markKeyComplete(lesson.key); }
 
   useEffect(() => {
-    if (!ready || loading || saving || completed.includes(lesson.key) || autoCompletionAttempted.current.has(lesson.key)) return;
+    if (active < 0 || active >= lessons.length || !ready || loading || saving || completed.includes(lesson.key) || autoCompletionAttempted.current.has(lesson.key)) return;
     autoCompletionAttempted.current.add(lesson.key);
     void markComplete();
   }, [active, completed, lesson.key, loading, ready, saving]);
 
+  async function submitFinalTest() {
+    if (finalAnswers.some((answer) => answer < 0) || saving) return;
+    const score = finalQuestions.reduce((sum, question, index) => sum + Number(finalAnswers[index] === question.answer), 0);
+    setFinalScore(score);
+    if (score >= 8) await markKeyComplete("module-2-final-test");
+  }
+
   return <section className="module-one" aria-label="Module 2 lessons">
-    {previewMode && <div className="notice module-one-complete"><strong>Free course preview.</strong> You can work through these lessons without payment. Sign in to save your progress.</div>}
-    <aside className="module-one-sidebar">
-      <div className="prep-progress-copy"><span>MODULE PROGRESS</span><strong>{finishedCount}/{lessons.length}</strong></div>
-      <div className="prep-progress-track" role="progressbar" aria-label="Module 2 progress" aria-valuemin={0} aria-valuemax={lessons.length} aria-valuenow={finishedCount}><span style={{ width: `${(finishedCount / lessons.length) * 100}%` }} /></div>
-      <ol className="prep-lesson-list">{lessons.map((item, index) => <li key={item.key}><button type="button" className={`prep-lesson-link ${active === index ? "is-current" : ""}`} aria-current={active === index ? "step" : undefined} onClick={() => selectLesson(index)}><span className="prep-lesson-number">{completed.includes(item.key) ? "✓" : String(index + 1).padStart(2, "0")}</span><span><strong>{item.title}</strong><small>{item.time}{completed.includes(item.key) ? " · Complete" : ""}</small></span></button></li>)}</ol>
+    {previewMode && <div className="notice module-one-preview-notice"><strong>Free course preview.</strong> You can work through these lessons without payment. Preview progress stays in this browser; sign in to save it to your account.</div>}
+    <aside className="module-one-sidebar" aria-label="Module 2 navigation and progress">
+      <div className="prep-progress-copy"><span>MODULE PROGRESS</span><strong>{finishedCount}/{totalItems} · {progressPercent}%</strong></div>
+      <div className="prep-progress-track" role="progressbar" aria-label="Module 2 progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressPercent}><span style={{ width: `${progressPercent}%` }} /></div>
+      <p className="module-one-time-estimate">Estimated learning time: about 2 hours 8 minutes, plus the introduction and embedded walkthrough video.</p>
+      <ol className="prep-lesson-list">
+        <li><button type="button" className={`prep-lesson-link ${isIntroduction ? "is-current" : ""}`} aria-current={isIntroduction ? "step" : undefined} onClick={() => { setActive(-1); setMessage(""); }}><span className={`prep-lesson-number ${completed.includes("module-2-introduction") ? "is-complete" : ""}`}>{completed.includes("module-2-introduction") ? "✓" : "▶"}</span><span><strong>Module 2 introduction video</strong><small>{completed.includes("module-2-introduction") ? "Complete" : "Watch before the lessons"}</small></span></button></li>
+        {lessons.map((item, index) => <li key={item.key}><button type="button" className={`prep-lesson-link ${active === index ? "is-current" : ""}`} aria-current={active === index ? "step" : undefined} onClick={() => selectLesson(index)}><span className={`prep-lesson-number ${completed.includes(item.key) ? "is-complete" : ""}`}>{completed.includes(item.key) ? "✓" : String(index + 1).padStart(2, "0")}</span><span><strong>{item.title}</strong><small>{item.time}{completed.includes(item.key) ? " · Complete" : ""}</small></span></button></li>)}
+        <li><button type="button" className={`prep-lesson-link ${isFinalTest ? "is-current" : ""}`} aria-current={isFinalTest ? "step" : undefined} onClick={() => { setActive(lessons.length); setFinalScore(null); setMessage(""); }}><span className={`prep-lesson-number ${completed.includes("module-2-final-test") ? "is-complete" : ""}`}>{completed.includes("module-2-final-test") ? "✓" : String(lessons.length + 1).padStart(2, "0")}</span><span><strong>Module 2 final test</strong><small>10 questions · 80% to pass</small></span></button></li>
+      </ol>
     </aside>
     <div className="module-one-main">
-      <div className="prep-topline"><span>LESSON {String(active + 1).padStart(2, "0")} OF {lessons.length}</span><span>{lesson.time}</span></div>
-      <h2>{lesson.title}</h2><p className="prep-explanation">{lesson.intro}</p>
-      <div className="module-one-deep-dive">{lesson.sections.map((section) => <section className="module-one-content" key={section.heading}><h3>{section.heading}</h3>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.points && <ul>{section.points.map((point) => <li key={point}>{point}</li>)}</ul>}</section>)}</div>
-      <section className="prep-practice"><span className="section-label">CHECK YOUR UNDERSTANDING</span><h3>{lesson.question}</h3>
-        <div className="prep-choices">{lesson.choices.map((text, index) => <button type="button" key={text} className={`prep-choice ${choice === index ? "is-selected" : ""} ${choice === index && choice === lesson.answer ? "is-correct" : ""} ${choice === index && choice !== lesson.answer ? "is-incorrect" : ""}`} onClick={() => setChoice(index)} aria-pressed={choice === index}><span className="prep-choice-marker">{String.fromCharCode(65 + index)}</span>{text}</button>)}</div>
-        {choice !== null && <p className={`prep-feedback ${choice === lesson.answer ? "is-correct" : "is-incorrect"}`} role="status">{lesson.rationale[choice]}</p>}
-        <section className="module-one-scenario"><span className="section-label">PRACTISE A REAL SITUATION</span><h3>{lesson.scenario.prompt}</h3><div className="prep-choices">{lesson.scenario.choices.map((text, index) => <button type="button" key={text} className={`prep-choice ${scenarioChoice === index ? "is-selected" : ""} ${scenarioChoice === index && scenarioChoice === lesson.scenario.answer ? "is-correct" : ""} ${scenarioChoice === index && scenarioChoice !== lesson.scenario.answer ? "is-incorrect" : ""}`} onClick={() => setScenarioChoice(index)} aria-pressed={scenarioChoice === index}><span className="prep-choice-marker">{String.fromCharCode(65 + index)}</span>{text}</button>)}</div>{scenarioChoice !== null && <p className={`prep-feedback ${scenarioChoice === lesson.scenario.answer ? "is-correct" : "is-incorrect"}`} role="status">{lesson.scenario.feedback[scenarioChoice]}</p>}</section>
-        <div className="module-one-checklist"><h4>Put it into practice</h4><p>Complete these actions. This lesson will be marked complete automatically when you finish.</p>{lesson.practice.map((item, index) => <label key={item}><input type="checkbox" checked={checked[index]} onChange={(event) => { const next = [...checked]; next[index] = event.target.checked; setChecked(next); setMessage(""); }} /><span>{item}</span></label>)}</div>
-      </section>
-      <div className="module-one-actions"><p className="module-one-save-state" role="status">{loading ? "Loading your saved progress…" : loadError ? "Your lesson is available, but saved progress could not be loaded. Refresh this page to try again." : message || (completed.includes(lesson.key) ? "This lesson is saved as complete." : "Complete both checks and the action plan; this lesson will then be marked automatically.")}</p>{(loadError || (message && !completed.includes(lesson.key))) && <button className="button button-gold" type="button" disabled={!ready || saving || loading} onClick={markComplete}>{saving ? "Saving…" : "Retry saving completion"}</button>}</div>
-      {finishedCount === lessons.length && <div className="notice module-one-complete"><strong>Module 2 complete.</strong> You have finished all six English and teaching foundation lessons. {previewMode ? "This preview progress is temporary." : "Your progress is saved to your account."}</div>}
-      <nav className="module-one-nav" aria-label="Lesson navigation"><button type="button" className="button button-quiet" disabled={active === 0} onClick={() => selectLesson(active - 1)}>← Previous lesson</button><button type="button" className="button button-quiet" disabled={active === lessons.length - 1} onClick={() => selectLesson(active + 1)}>Next lesson →</button></nav>
+      {isIntroduction ? <section className="module-one-intro-video" aria-labelledby="module-two-intro-heading"><div className="prep-topline"><span>MODULE 2 · BEFORE YOU BEGIN</span><span>Introduction video</span></div><h2 id="module-two-intro-heading">Welcome to English and teaching foundations</h2><p>Watch the introduction first, then work through the seven lessons in the sidebar. You can pause, replay, and adjust the volume whenever you need.</p><video controls playsInline preload="metadata" aria-label="Introduction video for Module 2: English and teaching foundations" onEnded={() => { void markKeyComplete("module-2-introduction"); }}><source src="/videos/module-2-introduction.mp4" type="video/mp4" />Your browser does not support video playback.</video><div className="module-one-actions"><p className="module-one-save-state" role="status">{message || (completed.includes("module-2-introduction") ? "Introduction complete. You can replay it or choose a lesson." : "When you finish watching, this introduction will be marked complete in the sidebar.")}</p><button className="button button-quiet" type="button" onClick={() => selectLesson(0)}>Start the first lesson →</button></div></section> : isFinalTest ? <section className="module-one-content"><span className="section-label">MODULE 2 FINAL TEST · 10 QUESTIONS · PASS MARK 80%</span><h2>Show what you’ve learned.</h2><p>Answer all ten questions. You need at least 8 correct answers to pass. The questions check the grammar, pronunciation, language skills, lesson planning, classroom management, and TEFL topics in this module.</p>{finalQuestions.map((item, questionIndex) => { const order = optionOrder(item.answer, (questionIndex + 1) % 3); return <section className="module-one-scenario" key={item.question}><h3>{questionIndex + 1}. {item.question}</h3><div className="prep-choices">{order.map((optionIndex, displayIndex) => <button type="button" key={optionIndex} className={`prep-choice ${finalAnswers[questionIndex] === optionIndex ? "is-selected" : ""}`} aria-pressed={finalAnswers[questionIndex] === optionIndex} onClick={() => { setFinalScore(null); setFinalAnswers((previous) => previous.map((value, index) => index === questionIndex ? optionIndex : value)); }}><span className="prep-choice-marker">{String.fromCharCode(65 + displayIndex)}</span>{item.choices[optionIndex]}</button>)}</div></section>; })}<button className="button button-gold" type="button" disabled={finalAnswers.some((answer) => answer < 0) || saving || loading} onClick={() => void submitFinalTest()}>{saving ? "Saving…" : "Submit final test"}</button>{finalScore !== null && <p role="status">Score: {finalScore}/10 ({finalScore * 10}%). {finalScore >= 8 ? "Passed. You have completed the Module 2 final test." : "Review the lessons and try again; 8/10 is required to pass."}</p>}</section> : <>
+        <div className="prep-topline"><span>LESSON {String(active + 1).padStart(2, "0")} OF {lessons.length}</span><span>{lesson.time}</span></div><h2>{lesson.title}</h2><p className="prep-explanation">{lesson.intro}</p>
+        <div className="module-one-deep-dive">{lesson.sections.map((section) => <section className="module-one-content" key={section.heading}><h3>{section.heading}</h3>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}</div>
+        {lesson.video && <section className="module-one-resources" aria-label="TeacherRecord video walkthrough"><span className="section-label">WATCH INSIDE MYEXPERT</span><h3>{lesson.video.title}</h3><p>This walkthrough plays here, so you can stay in the MyExpert classroom.</p><div className="module-one-video-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${lesson.video.id}?rel=0`} title={lesson.video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div><p>Explore the provider’s current course information at <a href="https://teacherrecord.com/" target="_blank" rel="noreferrer">TeacherRecord ↗</a>. The link opens separately so this lesson stays available.</p></section>}
+        <section className="prep-practice"><span className="section-label">CHECK YOUR UNDERSTANDING</span><h3>{lesson.question}</h3>
+          <div className="prep-choices">{optionOrder(lesson.answer, (active + 1) % 3).map((index, displayIndex) => <button type="button" key={index} className={`prep-choice ${choice === index ? "is-selected" : ""} ${choice === index && choice === lesson.answer ? "is-correct" : ""} ${choice === index && choice !== lesson.answer ? "is-incorrect" : ""}`} onClick={() => setChoice(index)} aria-pressed={choice === index}><span className="prep-choice-marker">{String.fromCharCode(65 + displayIndex)}</span>{lesson.choices[index]}</button>)}</div>
+          {choice !== null && <p className={`prep-feedback ${choice === lesson.answer ? "is-correct" : "is-incorrect"}`} role="status">{lesson.rationale[choice]}</p>}
+          <section className="module-one-scenario"><span className="section-label">PRACTISE A REAL SITUATION</span><h3>{lesson.scenario.prompt}</h3><div className="prep-choices">{optionOrder(lesson.scenario.answer, (active + 2) % 3).map((index, displayIndex) => <button type="button" key={index} className={`prep-choice ${scenarioChoice === index ? "is-selected" : ""} ${scenarioChoice === index && scenarioChoice === lesson.scenario.answer ? "is-correct" : ""} ${scenarioChoice === index && scenarioChoice !== lesson.scenario.answer ? "is-incorrect" : ""}`} onClick={() => setScenarioChoice(index)} aria-pressed={scenarioChoice === index}><span className="prep-choice-marker">{String.fromCharCode(65 + displayIndex)}</span>{lesson.scenario.choices[index]}</button>)}</div>{scenarioChoice !== null && <p className={`prep-feedback ${scenarioChoice === lesson.scenario.answer ? "is-correct" : "is-incorrect"}`} role="status">{lesson.scenario.feedback[scenarioChoice]}</p>}</section>
+          <div className="module-one-checklist"><h4>Put it into practice</h4><p>Complete these actions. This lesson will be marked complete automatically when you finish.</p>{lesson.practice.map((item, index) => <label key={item}><input type="checkbox" checked={checked[index]} onChange={(event) => { const next = [...checked]; next[index] = event.target.checked; setChecked(next); setMessage(""); }} /><span>{item}</span></label>)}</div>
+        </section>
+        <div className="module-one-actions"><p className="module-one-save-state" role="status">{loading ? "Loading your saved progress…" : loadError ? "Your lesson is available, but saved progress could not be loaded. Refresh this page to try again." : message || (completed.includes(lesson.key) ? "This lesson is saved as complete." : "Complete both checks and the action plan; this lesson will then be marked automatically.")}</p>{(loadError || (message && !completed.includes(lesson.key))) && <button className="button button-gold" type="button" disabled={!ready || saving || loading} onClick={markComplete}>{saving ? "Saving…" : "Retry saving completion"}</button>}</div>
+        </>}
+      {finishedCount === totalItems && <div className="notice module-one-complete"><strong>Module 2 complete.</strong> You have finished the introduction, seven lessons, and passed the final test. {previewMode ? "Your preview progress is saved in this browser." : "Your progress is saved to your account."}</div>}
+      {!isIntroduction && <nav className="module-one-nav" aria-label="Lesson navigation"><button type="button" className="button button-quiet" disabled={isIntroduction} onClick={() => { if (isFinalTest) { selectLesson(lessons.length - 1); return; } selectLesson(active - 1); }}>← Previous</button><button type="button" className="button button-quiet" disabled={isFinalTest} onClick={() => { if (active < lessons.length - 1) selectLesson(active + 1); else { setActive(lessons.length); setFinalScore(null); } }}>Next →</button></nav>}
     </div>
   </section>;
 }
