@@ -165,7 +165,9 @@ export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
   const [finalScore, setFinalScore] = useState<number | null>(null);
   const autoCompletionAttempted = useRef(new Set<string>());
   const isIntroduction = active === -1;
-  const lesson = lessons[Math.max(0, active)];
+  // The final-test screen uses `active === lessons.length`; keep lesson-based
+  // state selectors pointed at the last real lesson while that screen renders.
+  const lesson = lessons[Math.min(Math.max(active, 0), lessons.length - 1)];
   const reflections = reflectionsByLesson[lesson.key] ?? [];
   const reflectionsReady = !lesson.reflectionPrompts || lesson.reflectionPrompts.every((_, index) => Boolean(reflections[index]?.trim()));
   const ready = lesson.key === "module-1-teacher-vicky" || (choice === lesson.answer && scenarioChoice === lesson.scenario.answer && checked.slice(0, lesson.practice.length).every(Boolean) && reflectionsReady);
