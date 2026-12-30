@@ -263,6 +263,10 @@ h2{margin:12px 0;color:var(--navy);font:400 clamp(31px,3.25vw,45px)/1.2 var(--se
 .classroom-card p{color:#667183;font-size:12px;line-height:1.7}
 .classroom-coming{display:inline-block;margin-top:10px;padding:7px 9px;background:#f3f1eb;color:#5f6977;font-size:10px}
 .module-one{display:grid;grid-template-columns:280px minmax(0,1fr);border:1px solid var(--line);background:#fff}
+.module-one-intro-video{max-width:900px;margin:0 auto 28px;padding:24px clamp(18px,4vw,36px);border:1px solid var(--line);background:#fff}
+.module-one-intro-video h2{margin:8px 0;color:var(--navy);font:400 clamp(25px,3vw,34px)/1.2 var(--serif)}
+.module-one-intro-video>p{margin:0 0 16px;color:#596779;font-size:13px;line-height:1.65}
+.module-one-intro-video video{display:block;width:100%;max-height:520px;background:#101820}
 .module-one-sidebar{padding:24px 18px;border-right:1px solid var(--line);background:#fbfaf7}
 .module-one-main{min-width:0;padding:36px clamp(22px,5vw,64px) 42px}
 .module-one-main>h2{margin:18px 0 13px;font-size:clamp(28px,3vw,39px)}
@@ -281,6 +285,8 @@ h2{margin:12px 0;color:var(--navy);font:400 clamp(31px,3.25vw,45px)/1.2 var(--se
 .module-one-resources p{margin:0 0 8px}
 .module-one-resources ul{display:grid;gap:5px;margin:0;padding-left:18px}
 .module-one-resources a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold-deep);text-underline-offset:3px}
+.module-one-video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;margin-top:13px;background:#101820}
+.module-one-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .assignment-centre,.tutor-review{display:grid;grid-template-columns:290px minmax(0,1fr);border:1px solid var(--line);background:#fff}
 .assignment-list,.tutor-review-list{padding:23px 18px;border-right:1px solid var(--line);background:#fbfaf7}
 .assignment-list h2,.tutor-review-list h2{margin:8px 0;color:var(--navy);font:400 23px/1.2 var(--serif)}
