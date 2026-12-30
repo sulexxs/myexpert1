@@ -12,6 +12,7 @@ const publishedLessonKeys = new Set([
   "module-1-light-and-sound",
   "module-1-ready-to-teach",
   "module-1-teacher-vicky",
+  "module-1-final-test",
   "module-2-grammar-teaching",
   "module-2-pronunciation-phonology",
   "module-2-listening-speaking",

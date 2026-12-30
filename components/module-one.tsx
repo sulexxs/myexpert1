@@ -109,6 +109,47 @@ const lessons: Lesson[] = [
   },
 ];
 
+// Keep every lesson answer and its explanation paired while distributing correct
+// answers across A, B, and C instead of making the first option predictable.
+for (const [index, lesson] of lessons.entries()) {
+  const target = index % 3;
+  const moveCorrect = <T,>(items: T[], correct: number, destination: number) => {
+    const copy = [...items];
+    const [answer] = copy.splice(correct, 1);
+    copy.splice(destination, 0, answer);
+    return copy;
+  };
+  lesson.choices = moveCorrect(lesson.choices, lesson.answer, target);
+  lesson.rationale = moveCorrect(lesson.rationale, lesson.answer, target);
+  lesson.answer = target;
+  lesson.scenario.choices = moveCorrect(lesson.scenario.choices, lesson.scenario.answer, (target + 1) % 3);
+  lesson.scenario.feedback = moveCorrect(lesson.scenario.feedback, lesson.scenario.answer, (target + 1) % 3);
+  lesson.scenario.answer = (target + 1) % 3;
+}
+
+const finalQuestions = [
+  ["What should a teaching space help a learner do?", ["See and hear the teacher with few distractions", "Admire expensive decorations", "See private household areas"], 0],
+  ["Where should a laptop camera usually be placed?", ["At floor level", "Near eye level on a stable surface", "Behind the teacher"], 1],
+  ["What is a sensible laptop starting point for online lessons?", ["4 GB RAM and an old hard drive", "Any device without testing", "A supported system, 8 GB RAM and SSD"], 2],
+  ["How should you choose between MTN, Airtel and Glo?", ["Test coverage and data at your teaching location", "Assume they work equally everywhere", "Choose without testing"], 0],
+  ["What makes a useful internet backup?", ["An untested SIM", "A charged, tested connection that can work if the main one fails", "Another plan on the same failed device only"], 1],
+  ["What should you do before buying a used teaching laptop?", ["Check only the brand", "Pay based on the seller’s promise", "Test the exact device, battery, camera, sound and classroom app"], 2],
+  ["How can you improve your camera lighting simply?", ["Face a window or lamp placed in front of you", "Put a bright window behind you", "Turn off every light"], 0],
+  ["What is the professional first step when power fails?", ["Say nothing and disappear", "Notify the learner and switch to a tested safe backup", "Keep teaching after the laptop battery dies"], 1],
+  ["How can you check whether your microphone is clear?", ["Turn gain to maximum", "Trust the device label", "Record a short sample and listen back"], 2],
+  ["When should you check your class link and equipment?", ["Before the learner arrives, with time to fix issues", "After the lesson", "Only after a learner complains"], 0],
+  ["What should you do if your phone hotspot receives a call during class?", ["Assume data always stays stable", "Test call behaviour and prepare a separate backup", "Ignore it until a live lesson"], 1],
+  ["Why keep lesson materials available offline?", ["To avoid preparing", "To use more mobile data", "So a temporary internet failure does not block your materials"], 2],
+  ["What should you do before relying on a power bank for a laptop?", ["Check compatibility and power requirements", "Assume every power bank works", "Buy the most decorative one"], 0],
+  ["How should you respond when video quality drops?", ["Keep repeating without telling the learner", "Communicate, try the tested backup, and consider audio-only", "End the call without explanation"], 1],
+  ["What should a teacher do with private items in camera view?", ["Share them to look natural", "Ignore them", "Move or conceal them before class"], 2],
+  ["What is the best way to use Teacher Vicky’s experience?", ["Adapt her ideas and test what fits your own situation", "Copy every detail without checking", "Assume experienced teachers never face outages"], 0],
+  ["What should you do if your first network is unreliable?", ["Wait until the exam to look for data", "Switch to a tested backup and tell the learner", "Keep reconnecting without communication"], 1],
+  ["What should you do before sharing your screen?", ["Leave private tabs open", "Share the whole desktop without checking", "Open the correct material and close private windows"], 2],
+  ["What makes a second SIM a useful backup?", ["It has usable coverage, data and has been tested where you teach", "It is from the same network and untested", "It has no active data"], 0],
+  ["What is the purpose of a repeatable pre-class checklist?", ["Guarantee that no technical problem can ever happen", "Catch issues early and prepare a response", "Replace lesson planning"], 1],
+] as const;
+
 export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
   const [active, setActive] = useState(-1);
   const [completed, setCompleted] = useState<string[]>([]);
@@ -120,13 +161,15 @@ export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [loadError, setLoadError] = useState(false);
+  const [finalAnswers, setFinalAnswers] = useState<number[]>(Array(20).fill(-1));
+  const [finalScore, setFinalScore] = useState<number | null>(null);
   const isIntroduction = active === -1;
   const lesson = lessons[Math.max(0, active)];
   const reflections = reflectionsByLesson[lesson.key] ?? [];
   const reflectionsReady = !lesson.reflectionPrompts || lesson.reflectionPrompts.every((_, index) => Boolean(reflections[index]?.trim()));
   const ready = choice === lesson.answer && scenarioChoice === lesson.scenario.answer && checked.slice(0, lesson.practice.length).every(Boolean) && reflectionsReady;
   const finishedCount = useMemo(() => lessons.filter((item) => completed.includes(item.key)).length + Number(completed.includes("module-1-introduction")), [completed]);
-  const totalProgressItems = lessons.length + 1;
+  const totalProgressItems = lessons.length + 2;
   const progressPercent = Math.round((finishedCount / totalProgressItems) * 100);
 
   useEffect(() => {
@@ -186,6 +229,12 @@ export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
     await markKeyComplete(lesson.key);
   }
 
+  async function submitFinalTest() {
+    const score = finalQuestions.reduce((sum, question, index) => sum + Number(finalAnswers[index] === question[2]), 0);
+    setFinalScore(score);
+    if (score >= 14) await markKeyComplete("module-1-final-test");
+  }
+
   return <section className="module-one" aria-label="Module 1 lessons">
     {previewMode && <div className="notice module-one-preview-notice"><strong>Free course preview.</strong> You can work through lessons without payment. Preview progress stays in this browser; sign in to save it to your account.</div>}
     <aside className="module-one-sidebar" aria-label="Module 1 navigation and progress">
@@ -195,10 +244,11 @@ export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
       <ol className="prep-lesson-list">
         <li><button type="button" className={`prep-lesson-link ${isIntroduction ? "is-current" : ""}`} aria-current={isIntroduction ? "step" : undefined} onClick={() => { setActive(-1); setMessage(""); }}><span className={`prep-lesson-number ${completed.includes("module-1-introduction") ? "is-complete" : ""}`}>{completed.includes("module-1-introduction") ? "✓" : "▶"}</span><span><strong>Module 1 introduction video</strong><small>{completed.includes("module-1-introduction") ? "Complete" : "Watch before the lessons"}</small></span></button></li>
         {lessons.map((item, index) => <li key={item.key}><button type="button" className={`prep-lesson-link ${active === index ? "is-current" : ""}`} aria-current={active === index ? "step" : undefined} onClick={() => selectLesson(index)}><span className={`prep-lesson-number ${completed.includes(item.key) ? "is-complete" : ""}`}>{completed.includes(item.key) ? "✓" : String(index + 1).padStart(2, "0")}</span><span><strong>{item.title}</strong><small>{item.time}{completed.includes(item.key) ? " · Complete" : ""}</small></span></button></li>)}
+        <li><button type="button" className={`prep-lesson-link ${active === lessons.length ? "is-current" : ""}`} onClick={() => { setActive(lessons.length); setMessage(""); }}><span className={`prep-lesson-number ${completed.includes("module-1-final-test") ? "is-complete" : ""}`}>{completed.includes("module-1-final-test") ? "✓" : "07"}</span><span><strong>Module 1 final test</strong><small>20 questions · 70% to pass</small></span></button></li>
       </ol>
     </aside>
     <div className="module-one-main">
-      {isIntroduction ? <section className="module-one-intro-video" aria-labelledby="module-one-intro-heading">
+      {active === lessons.length ? <section className="module-one-content"><span className="section-label">MODULE 1 FINAL TEST · 20 QUESTIONS · PASS MARK 70%</span><h2>Show what you’ve learned.</h2><p>Answer all 20 questions. You need at least 14 correct answers to pass and unlock Module 2. There is no assignment submission for Module 1.</p>{finalQuestions.map(([question, options], qIndex) => <section className="module-one-scenario" key={question}><h3>{qIndex + 1}. {question}</h3><div className="prep-choices">{options.map((option, optionIndex) => <button type="button" key={option} className={`prep-choice ${finalAnswers[qIndex] === optionIndex ? "is-selected" : ""}`} onClick={() => setFinalAnswers((old) => old.map((value, index) => index === qIndex ? optionIndex : value))}><span className="prep-choice-marker">{String.fromCharCode(65 + optionIndex)}</span>{option}</button>)}</div></section>)}<button className="button button-gold" type="button" disabled={finalAnswers.some((answer) => answer < 0) || saving} onClick={() => void submitFinalTest()}>Submit final test</button>{finalScore !== null && <p role="status">Score: {finalScore}/20 ({finalScore * 5}%). {finalScore >= 14 ? "Passed. Module 2 is now unlocked." : "Not passed yet. Review the lessons and try again; 14/20 is required."}</p>}</section> : isIntroduction ? <section className="module-one-intro-video" aria-labelledby="module-one-intro-heading">
         <div className="prep-topline"><span>MODULE 1 · BEFORE YOU BEGIN</span><span>Introduction video</span></div>
         <h2 id="module-one-intro-heading">Welcome to Teaching setup and equipment</h2>
         <p>Watch this introduction, then use the lesson list to work through each sub-module. You can pause, replay, or adjust the volume at any time.</p>
@@ -224,7 +274,7 @@ export function ModuleOne({ previewMode = false }: { previewMode?: boolean }) {
         </>}
       </section>
       <div className="module-one-actions"><p className="module-one-save-state" role="status">{loading ? "Loading your saved progress…" : loadError ? "Your lesson is available, but saved progress could not be loaded. Refresh this page to try again." : message || (completed.includes(lesson.key) ? "This lesson is saved as complete." : "Answer both questions and complete the action plan to mark this lesson complete.")}</p><button className="button button-gold" type="button" disabled={!ready || saving || loading} onClick={markComplete}>{saving ? "Saving…" : completed.includes(lesson.key) ? "Save lesson again" : "Mark lesson complete"}</button></div>
-      {finishedCount === totalProgressItems && <div className="notice module-one-complete"><strong>Module 1 complete.</strong> You have watched the introduction and completed all six teaching setup lessons, including Teacher Vicky’s practical session. {previewMode ? "Your preview progress is saved in this browser." : "Your progress is saved to your account."}</div>}
+      {finishedCount === totalProgressItems && <div className="notice module-one-complete"><strong>Module 1 complete.</strong> You passed the final test and completed the introduction and six teaching setup lessons. {previewMode ? "Your preview progress is saved in this browser." : "Your progress is saved to your account."}</div>}
       <nav className="module-one-nav" aria-label="Lesson navigation"><button type="button" className="button button-quiet" disabled={active === 0} onClick={() => selectLesson(active - 1)}>← Previous lesson</button><button type="button" className="button button-quiet" disabled={active === lessons.length - 1} onClick={() => selectLesson(active + 1)}>Next lesson →</button></nav>
       </>}
     </div>
