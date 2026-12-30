@@ -167,7 +167,17 @@ export function ModuleTwo({ previewMode = false }: { previewMode?: boolean }) {
   const progressPercent = Math.round((finishedCount / totalItems) * 100);
 
   useEffect(() => {
-    if (previewMode) { setLoading(false); return; }
+    if (previewMode) {
+      try {
+        const saved = window.localStorage.getItem("myexpert-preview-module-2-progress");
+        if (saved) {
+          const parsed: unknown = JSON.parse(saved);
+          if (Array.isArray(parsed)) setCompleted(parsed.filter((key): key is string => typeof key === "string" && (lessons.some((item) => item.key === key) || key === "module-2-introduction" || key === "module-2-final-test")));
+        }
+      } catch { /* Preview progress is optional when browser storage is unavailable. */ }
+      setLoading(false);
+      return;
+    }
     let alive = true;
     fetch("/api/classroom/progress", { cache: "no-store" }).then(async (response) => {
       const payload = await response.json();
@@ -178,7 +188,15 @@ export function ModuleTwo({ previewMode = false }: { previewMode?: boolean }) {
   }, [previewMode]);
 
   function selectLesson(index: number) { setActive(index); setChoice(null); setScenarioChoice(null); setChecked(Array(3).fill(false)); setMessage(""); }
-  function updateCompleted(key: string) { setCompleted((previous) => previous.includes(key) ? previous : [...previous, key]); }
+  function updateCompleted(key: string) {
+    setCompleted((previous) => {
+      const next = previous.includes(key) ? previous : [...previous, key];
+      if (previewMode) {
+        try { window.localStorage.setItem("myexpert-preview-module-2-progress", JSON.stringify(next)); } catch { /* Keep visible progress for this session if storage is unavailable. */ }
+      }
+      return next;
+    });
+  }
   async function markKeyComplete(key: string) {
     if (completed.includes(key) || saving) return;
     if (previewMode) { updateCompleted(key); setMessage("Preview only. Your progress is saved in this browser."); return; }
