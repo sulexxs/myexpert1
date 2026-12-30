@@ -14,7 +14,7 @@ export default async function ModuleOnePage() {
   const managed = modules.find((module) => module.position === 1) ?? null;
 
   return <main>
-    <section className="page-hero"><span className="eyebrow"><span /> MODULE 01 · WEEK 1</span><h1>{managed?.title ?? "Teaching setup and equipment"}.</h1><p>{managed?.summary || "Prepare a reliable, welcoming space for online English lessons. Work through five short lessons with practice activities."} {user ? "Your progress can be saved to your account." : "Preview it freely; sign in if you want progress saved."}</p></section>
+    <section className="page-hero"><span className="eyebrow"><span /> MODULE 01 · WEEK 1</span><h1>{managed?.title ?? "Teaching setup and equipment"}.</h1><p>{managed?.summary || "Prepare a reliable, welcoming space for online English lessons. Work through six practical sub-modules, interactive checks, and action steps."} {user ? "Your progress can be saved to your account." : "Preview it freely; sign in if you want progress saved."}</p></section>
     <section className="page-content page-wrap">
       <ModuleOne previewMode={!user} />
       <PublishedModuleContent module={managed} />

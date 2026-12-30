@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { CourseModule } from "../lib/later-module-content";
 
 export function CourseModuleView({ module, previewMode = false }: { module: CourseModule; previewMode?: boolean }) {
@@ -13,6 +13,7 @@ export function CourseModuleView({ module, previewMode = false }: { module: Cour
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [loadError, setLoadError] = useState(false);
+  const autoCompletionAttempted = useRef(new Set<string>());
   const lesson = module.lessons[active];
   const ready = choice === lesson.answer && scenarioChoice === lesson.scenario.answer && checked.every(Boolean);
   const finishedCount = useMemo(() => module.lessons.filter((item) => completed.includes(item.key)).length, [completed, module.lessons]);
@@ -45,6 +46,12 @@ export function CourseModuleView({ module, previewMode = false }: { module: Cour
     finally { setSaving(false); }
   }
 
+  useEffect(() => {
+    if (!ready || loading || saving || completed.includes(lesson.key) || autoCompletionAttempted.current.has(lesson.key)) return;
+    autoCompletionAttempted.current.add(lesson.key);
+    void markComplete();
+  }, [active, completed, lesson.key, loading, ready, saving]);
+
   return <section className="module-one" aria-label={`Module ${module.number} lessons`}>
     {previewMode && <div className="notice module-one-complete"><strong>Free course preview.</strong> You can work through these lessons without payment. Sign in to save your progress.</div>}
     <aside className="module-one-sidebar">
@@ -61,9 +68,9 @@ export function CourseModuleView({ module, previewMode = false }: { module: Cour
         <div className="prep-choices">{lesson.choices.map((text, index) => <button type="button" key={text} className={`prep-choice ${choice === index ? "is-selected" : ""} ${choice === index && choice === lesson.answer ? "is-correct" : ""} ${choice === index && choice !== lesson.answer ? "is-incorrect" : ""}`} onClick={() => setChoice(index)} aria-pressed={choice === index}><span className="prep-choice-marker">{String.fromCharCode(65 + index)}</span>{text}</button>)}</div>
         {choice !== null && <p className={`prep-feedback ${choice === lesson.answer ? "is-correct" : "is-incorrect"}`} role="status">{lesson.rationale[choice]}</p>}
         <section className="module-one-scenario"><span className="section-label">PRACTISE A REAL SITUATION</span><h3>{lesson.scenario.prompt}</h3><div className="prep-choices">{lesson.scenario.choices.map((text, index) => <button type="button" key={text} className={`prep-choice ${scenarioChoice === index ? "is-selected" : ""} ${scenarioChoice === index && scenarioChoice === lesson.scenario.answer ? "is-correct" : ""} ${scenarioChoice === index && scenarioChoice !== lesson.scenario.answer ? "is-incorrect" : ""}`} onClick={() => setScenarioChoice(index)} aria-pressed={scenarioChoice === index}><span className="prep-choice-marker">{String.fromCharCode(65 + index)}</span>{text}</button>)}</div>{scenarioChoice !== null && <p className={`prep-feedback ${scenarioChoice === lesson.scenario.answer ? "is-correct" : "is-incorrect"}`} role="status">{lesson.scenario.feedback[scenarioChoice]}</p>}</section>
-        <div className="module-one-checklist"><h4>Put it into practice</h4><p>Complete these actions, then mark the lesson complete.</p>{lesson.practice.map((item, index) => <label key={item}><input type="checkbox" checked={checked[index]} onChange={(event) => { const next = [...checked]; next[index] = event.target.checked; setChecked(next); setMessage(""); }} /><span>{item}</span></label>)}</div>
+        <div className="module-one-checklist"><h4>Put it into practice</h4><p>Complete these actions. This lesson will be marked complete automatically when you finish.</p>{lesson.practice.map((item, index) => <label key={item}><input type="checkbox" checked={checked[index]} onChange={(event) => { const next = [...checked]; next[index] = event.target.checked; setChecked(next); setMessage(""); }} /><span>{item}</span></label>)}</div>
       </section>
-      <div className="module-one-actions"><p className="module-one-save-state" role="status">{loading ? "Loading your saved progress…" : loadError ? "Your lesson is available, but saved progress could not be loaded. Refresh this page to try again." : message || (completed.includes(lesson.key) ? "This lesson is saved as complete." : "Answer both questions and complete the action plan to mark this lesson complete.")}</p><button className="button button-gold" type="button" disabled={!ready || saving || loading} onClick={markComplete}>{saving ? "Saving…" : completed.includes(lesson.key) ? "Save lesson again" : "Mark lesson complete"}</button></div>
+      <div className="module-one-actions"><p className="module-one-save-state" role="status">{loading ? "Loading your saved progress…" : loadError ? "Your lesson is available, but saved progress could not be loaded. Refresh this page to try again." : message || (completed.includes(lesson.key) ? "This lesson is saved as complete." : "Complete both checks and the action plan; this lesson will then be marked automatically.")}</p>{(loadError || (message && !completed.includes(lesson.key))) && <button className="button button-gold" type="button" disabled={!ready || saving || loading} onClick={markComplete}>{saving ? "Saving…" : "Retry saving completion"}</button>}</div>
       {finishedCount === module.lessons.length && <div className="notice module-one-complete"><strong>{module.title} complete.</strong> {module.summary} {previewMode ? "This preview progress is temporary." : "Your progress is saved to your account."}</div>}
       <nav className="module-one-nav" aria-label={`Module ${module.number} lesson navigation`}><button type="button" className="button button-quiet" disabled={active === 0} onClick={() => selectLesson(active - 1)}>← Previous lesson</button><button type="button" className="button button-quiet" disabled={active === module.lessons.length - 1} onClick={() => selectLesson(active + 1)}>Next lesson →</button></nav>
     </div>
