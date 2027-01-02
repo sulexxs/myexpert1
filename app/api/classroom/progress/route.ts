@@ -29,6 +29,7 @@ const publishedLessonKeys = new Set([
   "module-3-on-camera-delivery",
   "module-3-recording-quality",
   "module-3-recording-practice",
+  "module-3-teacher-vicky",
   "module-3-final-video",
   "module-4-role-evidence",
   "module-4-cv-structure",
