@@ -7,8 +7,8 @@ const modules = [
   ["01","Teaching Setup and Equipment","Week 1","Equipment, internet, power, lighting and a suitable home teaching environment.","Setup checklist, photos and a test recording"],
   ["02","English Proficiency and Teaching Foundations","Weeks 1–3","Grammar, phonology, the four language skills, lesson planning and classroom management.","Grammar and phonology test, plus a lesson plan"],
   ["03","Introduction Video and ESL CV","Week 4","Plan and record a truthful introduction video, then create two tailored ESL CVs. The sample CV is included as a guided sub-module.","A one to two minute introduction video and two tailored CV versions"],
-  ["04","Practical Platform Training","Weeks 5–6","ClassIn, Zoom and Google Meet, followed by guided teaching practice.","Three 20-minute demonstration lessons"],
-  ["05","Getting the Job","Weeks 7–8","Applications, interviews, contracts, payment awareness and career development.","Three job applications and a mock interview"],
+  ["04","Online Teaching Platforms","Weeks 5–6","Detailed platform guides for ClassIn, Zoom, Google Meet and VooV Meeting, with embedded walkthrough videos. Practical teaching demonstrations are completed in Module 5.","Four platform walkthroughs"],
+  ["05","Getting the Job","Weeks 7–8","Put the platform knowledge into practice through teaching demonstrations, then prepare applications, interviews, contracts and a career plan.","Three teaching demonstrations, three job applications and a mock interview"],
 ];
 export default function CurriculumPage() {
   return <main><PageIntro label="THE CURRICULUM" title="A practical pathway, from setup to your first teaching role.">Five modules form an eight-week learning pathway. The introduction video and ESL CV work are combined in Module 3. Each module is divided into shorter interactive lessons with practice and feedback, alongside compulsory assignments and practical assessments.</PageIntro>
