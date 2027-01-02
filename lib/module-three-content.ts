@@ -7,7 +7,7 @@ export const moduleThree: CourseModule = {
   summary: "Plan, write, rehearse, record and review a truthful one to two minute introduction video, then learn from Teacher Vicky’s experience.",
   lessons: [
     {
-      key: "module-3-purpose-audience", title: "Understand the purpose, viewer and privacy rules", time: "15 minutes",
+      key: "module-3-purpose-audience", title: "Understand the purpose, viewer and privacy rules", time: "12 minutes",
       intro: "An introduction video is a short professional sample. It lets a school, agency, parent or adult learner hear how you communicate and see how you might make a learner feel. It is not your life story, a CV read aloud, or a promise that you must sound like somebody else.",
       sections: [
         { heading: "What a viewer is trying to learn", paragraphs: ["A viewer is usually asking: Who is this teacher? Which learners can they support? Do they explain ideas clearly? What relevant experience or preparation do they bring? Does their manner feel respectful and encouraging? Can they follow a simple instruction and present themselves reliably? Choose details that answer those questions instead of trying to say everything about yourself.", "Your video also gives the viewer evidence about your teaching communication. A simple, well-explained example can show more than a list of claims. If you say you teach beginners, for example, briefly demonstrate how you would explain one useful word or phrase in a calm, learner-friendly way."] },
@@ -23,7 +23,7 @@ export const moduleThree: CourseModule = {
       practice: ["Record the one-minute baseline and save it privately", "Write down who is likely to watch your video and what they need to learn", "Check your planned frame for private information and unsupported claims"],
     },
     {
-      key: "module-3-script-structure", title: "Build a clear six-part message", time: "18 minutes",
+      key: "module-3-script-structure", title: "Build a clear six-part message", time: "15 minutes",
       intro: "A simple structure makes a short video feel complete without turning it into a speech full of disconnected facts. Use six compact moves: greeting, professional identity, experience or training, teaching strengths, a tiny demonstration, and a warm close.",
       sections: [
         { heading: "The six parts and a realistic time plan", paragraphs: ["1. Greeting and name (about 10 seconds): greet the viewer and use the name you want them to know professionally. 2. Your role (about 10 seconds): say you are an English teacher or trainee and name the kind of learners or lessons you focus on. 3. Experience and training (about 20 seconds): give only relevant, accurate evidence. 4. What you can do (about 25 to 35 seconds): explain your teaching strengths and how learners benefit. 5. A tiny demonstration (about 15 to 20 seconds): model one small teaching point. 6. Closing (about 10 seconds): thank the viewer and state a suitable next step. Leave small pauses between parts; the total is close to one minute forty seconds.", "Treat the timing as a guide, not a race. If your version is too long, remove repeated ideas and extra examples. Do not speed up so much that the listener misses your words. If the employer asks particular questions, fit your answer to those instructions even if the order changes."] },
@@ -38,7 +38,7 @@ export const moduleThree: CourseModule = {
       practice: ["Outline all six parts in order using a few cue words", "Choose one tiny English point you could demonstrate in about 20 seconds", "Read the outline aloud and check that the total can fit your requested duration"],
     },
     {
-      key: "module-3-script-structure-writing", title: "Write an honest, audience-focused script", time: "20 minutes",
+      key: "module-3-script-structure-writing", title: "Write an honest, audience-focused script", time: "18 minutes",
       intro: "Your script should sound like a prepared version of you. Gather real facts first, select evidence for the particular viewer, then turn those facts into short spoken sentences.",
       sections: [
         { heading: "Gather evidence before choosing impressive words", paragraphs: ["Make a private fact sheet with your name, genuine training or certificates, paid and unpaid experience, learner groups you can support, two strengths, and one real example. Check the details and dates. Do not claim a qualification you have not earned or describe an informal activity as a formal teaching job.", "A strength becomes convincing when you show what it looks like. Instead of only saying ‘I am patient’, explain: ‘I give learners time to try, then model the phrase again and invite them to practise once more.’ Instead of ‘I am creative’, mention a real example of using pictures, objects, a short story or a familiar situation to explain a point."] },
@@ -54,7 +54,7 @@ export const moduleThree: CourseModule = {
       practice: ["Complete the fact sheet with only information you can verify", "Draft a six-part script in your own everyday speaking voice", "Replace one vague adjective with a true example of what you do"],
     },
     {
-      key: "module-3-on-camera-delivery", title: "Rehearse for clear flow and warm delivery", time: "15 minutes",
+      key: "module-3-on-camera-delivery", title: "Rehearse for clear flow and warm delivery", time: "12 minutes",
       intro: "Strong delivery is not a performance of a foreign accent. It is understandable speech, a calm pace, useful pauses, a professional manner and attention to the person who will watch.",
       sections: [
         { heading: "Make each idea easy to hear", paragraphs: ["Speak slightly more deliberately than in a casual chat. Finish important word endings such as ‘taught’, ‘lessons’ and ‘helped’. Pause at the end of an idea instead of filling every second. Stress the key message: ‘I help shy learners speak with confidence.’ A natural range of pitch keeps the voice engaged without forcing a dramatic style.", "Use a simple flow practice: ‘Hello / my name is Amaka / I help learners / speak with confidence.’ Read it with the slash pauses, then say the same message without the marks. Keep the pauses that make meaning clearer. You do not need to copy a British or American accent; focus on intelligibility and a respectful teaching voice."] },
@@ -69,7 +69,7 @@ export const moduleThree: CourseModule = {
       practice: ["Practise the greeting and closing three times at a steady pace", "Record a 20-second voice sample and listen for clear word endings", "Choose one camera cue or pause that will help you look and sound natural"],
     },
     {
-      key: "module-3-recording-quality", title: "Prepare your phone, sound, light and frame", time: "18 minutes",
+      key: "module-3-recording-quality", title: "Prepare your phone, sound, light and frame", time: "15 minutes",
       intro: "A good introduction video does not require a costly camera. A stable phone, clear sound, useful light, enough storage and a short test can make a much larger difference than buying extra equipment.",
       sections: [
         { heading: "Prepare a reliable recording device", paragraphs: ["Use a phone or laptop camera that can record a clear picture and sound. Clean the phone lens. Put the device on a stable stand, shelf or stack of books instead of holding it throughout the recording. Frame your head and shoulders and leave a little space above your head. If no orientation is requested, landscape is usually a flexible choice, but the employer’s instruction comes first.", "Check battery, free storage, notification settings and camera permissions before you begin. In Nigeria, charge your device when power is available and keep a charged power bank if you have one. A second handset can be a useful backup if available, but you do not need to own several expensive devices to make a clear submission."] },
@@ -85,7 +85,7 @@ export const moduleThree: CourseModule = {
       practice: ["Set up a stable phone or laptop at eye level", "Record and listen to a ten-second test for voice, echo and background noise", "Check light, frame, battery, storage and notification settings before recording"],
     },
     {
-      key: "module-3-recording-practice", title: "Record in takes and improve one thing at a time", time: "20 minutes",
+      key: "module-3-recording-practice", title: "Record in takes and improve one thing at a time", time: "18 minutes",
       intro: "A useful recording routine reduces pressure. Make a short test, record a practice take, choose one improvement and record the final version in the format requested by the employer.",
       sections: [
         { heading: "Choose one take or short sections", paragraphs: ["Read the instructions first. If one continuous take is required, practise enough to deliver the whole message without editing. If editing is allowed, record the introduction in short natural sections and join only the clean parts. Do not edit the video in a way that changes what you claimed or hides information the viewer needs to evaluate fairly.", "Start recording a few seconds before your first words and wait briefly after the closing. This gives you room to trim a rushed start or end if editing is permitted. Keep your eyes near the camera, use cue words rather than a distant script and leave a natural pause before restarting a sentence."] },
@@ -100,7 +100,7 @@ export const moduleThree: CourseModule = {
       practice: ["Make one practice take and note one concrete improvement", "Review message, sound and framing in separate passes", "Open the saved final file and verify that it plays all the way through"],
     },
     {
-      key: "module-3-teacher-vicky", title: "Teacher Vicky’s life experience", time: "12 minutes + video",
+      key: "module-3-teacher-vicky", title: "Teacher Vicky’s life experience", time: "8 minutes + video",
       intro: "In this session, Teacher Vicky shares her own journey with introduction videos. The video will be added here later and will play inside the MyExpert classroom. For now, use the guided reflection below to prepare what you want to learn from her experience.",
       sections: [
         { heading: "Watch for the decisions behind the video", paragraphs: ["As you watch Teacher Vicky’s story, notice how she chose what to say, prepared her space, spoke to the camera and decided when a take was ready. Listen for specific actions and reasons rather than trying to copy her exact words or personality.", "Every teacher’s experience is different. Consider what could work in your own home, with your device, available light, sound and recording conditions. Adapt useful ideas to your situation and follow the instructions of the employer or agency receiving your video."] },
@@ -115,7 +115,7 @@ export const moduleThree: CourseModule = {
       practice: ["While watching, note one preparation choice Teacher Vicky made", "Write one communication choice that helped her connect with viewers", "Choose one practical idea you can test in your own recording setup"],
     },
     {
-      key: "module-3-final-video", title: "Review, finish and submit your introduction video", time: "18 minutes",
+      key: "module-3-final-video", title: "Review, finish and submit your introduction video", time: "12 minutes",
       intro: "Your final task is to make a one to two minute introduction video that is truthful, clear, role-focused and technically easy to watch. Use the criteria below to review it before you send it for feedback.",
       sections: [
         { heading: "Use a five-point review", paragraphs: ["Message: can the viewer tell your name, target learners and teaching approach? Truthfulness: can you support every statement about experience, results and qualifications? Delivery: can the viewer follow your words and feel your professional warmth? Technical quality: can they see your face and hear each sentence? Instructions: does your video meet the requested duration, orientation, format and deadline?", "For every point, choose ‘ready’ or write one exact revision. ‘Be more confident’ is hard to act on. ‘Move the cue card beside the lens and pause between the experience and teaching example’ gives you a clear next step. Ask a reviewer: What is the main message you remember? Which part was hardest to hear or follow? What one change would improve it?"] },
