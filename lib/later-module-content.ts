@@ -11,6 +11,7 @@ export type CourseLesson = {
   scenario?: { prompt: string; choices: string[]; answer: number; feedback: string[] };
   practice: string[];
   resources?: { label: string; url: string }[];
+  videos?: { title: string; youtubeId: string; description: string }[];
   image?: { src: string; alt: string; width: number; height: number; caption: string };
 };
 

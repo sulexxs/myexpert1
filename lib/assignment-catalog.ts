@@ -25,7 +25,7 @@ export const assignmentCatalog = [
     deliverables: ["CV version 1", "CV version 2", "Short tailoring note"],
   },
   {
-    key: "module-5-teaching-demonstrations", module: 4, title: "Three teaching demonstrations", kind: "Three 20-minute demonstrations",
+    key: "module-5-teaching-demonstrations", module: 5, title: "Three teaching demonstrations", kind: "Three 20-minute demonstrations",
     instructions: "Submit evidence for three distinct 20-minute demonstrations. Each should have one learner outcome, teacher modelling, several learner turns, a check for understanding, feedback, and a short reflection. Use the platform assigned by the academy or explain which practice platform you used. You may upload smaller files or share a secure HTTPS link. Do not record another person without the required consent and academy process.",
     deliverables: ["Demo 1 recording or approved evidence", "Demo 2 recording or approved evidence", "Demo 3 recording or approved evidence", "One reflection for each demo"],
   },
