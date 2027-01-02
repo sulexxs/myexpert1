@@ -20,22 +20,22 @@ export const assignmentCatalog = [
     deliverables: ["Final one to two minute video", "Optional brief note naming the role or learner group you targeted"],
   },
   {
-    key: "module-4-tailored-cvs", module: 4, title: "Two tailored ESL CVs", kind: "Young learner and adult learner versions",
+    key: "module-4-tailored-cvs", module: 3, title: "Two tailored ESL CVs", kind: "Young learner and adult learner versions",
     instructions: "Submit two accurate CV versions. Tailor one for a young learner role and the other for an adult learner role, or choose two real role types you are targeting. Keep dates, qualifications, employers, and experience truthful and consistent. Include a short note identifying what you changed between versions and why.",
     deliverables: ["CV version 1", "CV version 2", "Short tailoring note"],
   },
   {
-    key: "module-5-teaching-demonstrations", module: 5, title: "Three teaching demonstrations", kind: "Three 20-minute demonstrations",
+    key: "module-5-teaching-demonstrations", module: 4, title: "Three teaching demonstrations", kind: "Three 20-minute demonstrations",
     instructions: "Submit evidence for three distinct 20-minute demonstrations. Each should have one learner outcome, teacher modelling, several learner turns, a check for understanding, feedback, and a short reflection. Use the platform assigned by the academy or explain which practice platform you used. You may upload smaller files or share a secure HTTPS link. Do not record another person without the required consent and academy process.",
     deliverables: ["Demo 1 recording or approved evidence", "Demo 2 recording or approved evidence", "Demo 3 recording or approved evidence", "One reflection for each demo"],
   },
   {
-    key: "module-6-job-applications", module: 6, title: "Three tailored job applications", kind: "Application evidence and tracker",
+    key: "module-6-job-applications", module: 5, title: "Three tailored job applications", kind: "Application evidence and tracker",
     instructions: "Document three suitable real applications. For each, include the role and employer, a verifiable source or job link, the date submitted, which CV/video version you used, and one sentence about how you tailored the application. Do not include passwords, OTPs, bank credentials, or unnecessary identity documents. Redact private contact details if your evidence is visible to a practice reviewer.",
     deliverables: ["Three application records", "Application tracker or written summary", "One tailored message example"],
   },
   {
-    key: "module-6-mock-interview", module: 6, title: "Mock interview and career plan", kind: "Interview evidence and four-week plan",
+    key: "module-6-mock-interview", module: 5, title: "Mock interview and career plan", kind: "Interview evidence and four-week plan",
     instructions: "Complete a 15–20 minute mock interview with a tutor or practice partner. Submit an approved recording, tutor confirmation, or written interview reflection according to the academy’s instructions. Include three pieces of feedback and one specific change you will make. Add a realistic four-week career plan with dated actions and evidence of completion.",
     deliverables: ["Mock interview evidence or reflection", "Three feedback points", "Four-week career action plan"],
   },
