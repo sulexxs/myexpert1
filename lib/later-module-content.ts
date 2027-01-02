@@ -4,11 +4,11 @@ export type CourseLesson = {
   time: string;
   intro: string;
   sections: { heading: string; paragraphs: string[]; points?: string[] }[];
-  question: string;
-  choices: string[];
-  answer: number;
-  rationale: string[];
-  scenario: { prompt: string; choices: string[]; answer: number; feedback: string[] };
+  question?: string;
+  choices?: string[];
+  answer?: number;
+  rationale?: string[];
+  scenario?: { prompt: string; choices: string[]; answer: number; feedback: string[] };
   practice: string[];
   resources?: { label: string; url: string }[];
   image?: { src: string; alt: string; width: number; height: number; caption: string };
