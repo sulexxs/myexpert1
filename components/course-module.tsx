@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import type { CourseModule } from "../lib/later-module-content";
 
 export function CourseModuleView({ module, previewMode = false, introductionVideo }: { module: CourseModule; previewMode?: boolean; introductionVideo?: { key: string; title: string; src: string } }) {
@@ -81,6 +82,7 @@ export function CourseModuleView({ module, previewMode = false, introductionVide
       <div className="prep-topline"><span>LESSON {String(active + 1).padStart(2, "0")} OF {module.lessons.length}</span><span>{lesson.time}</span></div>
       <h2>{lesson.title}</h2><p className="prep-explanation">{lesson.intro}</p>
       <div className="module-one-deep-dive">{lesson.sections.map((section) => <section className="module-one-content" key={section.heading}><h3>{section.heading}</h3>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.points && <ul>{section.points.map((point) => <li key={point}>{point}</li>)}</ul>}</section>)}</div>
+      {lesson.image && <figure className="module-one-resources"><Image src={lesson.image.src} alt={lesson.image.alt} width={lesson.image.width} height={lesson.image.height} sizes="(max-width: 760px) 100vw, 760px" style={{ width: "100%", height: "auto" }}/><figcaption>{lesson.image.caption}</figcaption></figure>}
       {lesson.resources?.length ? <div className="module-one-resources"><h3>Helpful links</h3><ul>{lesson.resources.map((resource) => <li key={resource.url}><a href={resource.url} target="_blank" rel="noreferrer">{resource.label} <span aria-hidden="true">↗</span></a></li>)}</ul></div> : null}
       <section className="prep-practice"><span className="section-label">CHECK YOUR UNDERSTANDING</span><h3>{lesson.question}</h3>
         <div className="prep-choices">{lesson.choices.map((text, index) => <button type="button" key={text} className={`prep-choice ${choice === index ? "is-selected" : ""} ${choice === index && choice === lesson.answer ? "is-correct" : ""} ${choice === index && choice !== lesson.answer ? "is-incorrect" : ""}`} onClick={() => setChoice(index)} aria-pressed={choice === index}><span className="prep-choice-marker">{String.fromCharCode(65 + index)}</span>{text}</button>)}</div>

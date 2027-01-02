@@ -1,10 +1,11 @@
 import type { CourseModule } from "./later-module-content";
+import { laterModules } from "./later-module-content";
 
 export const moduleThree: CourseModule = {
   number: "3",
-  title: "Your introduction video",
+  title: "Introduction Video and ESL CV",
   week: "Week 4",
-  summary: "Plan, write, rehearse, record and review a truthful one to two minute introduction video, then learn from Teacher Vicky’s experience.",
+  summary: "Create a truthful introduction video and build two tailored ESL CVs. All video and CV lessons are together in this module.",
   lessons: [
     {
       key: "module-3-purpose-audience", title: "Understand the purpose, viewer and privacy rules", time: "12 minutes",
@@ -130,5 +131,20 @@ export const moduleThree: CourseModule = {
       practice: ["Review the final take for message, truthfulness, delivery, technical quality and instructions", "Confirm that the saved file plays and the viewer can access it", "Send your introduction video for feedback using the academy support link"],
       resources: [{ label: "Send your Module 3 introduction video on WhatsApp", url: "https://wa.me/447442782852?text=Hello%20MyExpert%2C%20I%20am%20sending%20my%20Module%203%20introduction%20video%20for%20review." }],
     },
+    {
+      key: "module-4-redacted-cv-example", title: "Study the anonymized ESL CV example", time: "8 minutes",
+      intro: "Use this anonymized CV as a practical example of how teaching experience, education, skills and achievements can fit into a readable document. It follows the introduction-video lessons: your video and CV should tell the same truthful professional story.",
+      sections: [
+        { heading: "Read the page from the employer’s point of view", paragraphs: ["Scan the name and contact area, objective, work experience, education, skills and achievements. Notice how section headings and spacing help a reader find information. Compare the work bullets: the strongest ones start with an action and explain the teaching task.", "This is one person’s design, not a required template. A two-column illustrated layout may look attractive, but some employers and application systems read simple one-column documents more reliably. Use the format and file type the employer requests, and check your own CV on both a phone and a computer."] },
+        { heading: "Protect privacy and keep claims truthful", paragraphs: ["The name, phone, email, location and referee details in this display copy have been blurred. Do not share another person’s contact information or copy their personal history. Replace every example with your own true education, dates, roles, responsibilities and skills.", "Connect your CV to your introduction video: use consistent job titles and dates, describe the same genuine strengths, and be ready to explain each experience bullet with a real example. Never claim a certificate, learner result or number of years that you cannot verify."] },
+      ],
+      image: { src: "/images/module-4-redacted-cv-example.png", alt: "A teaching CV example with the candidate name, phone, email, location, and referee details blurred", width: 1042, height: 1509, caption: "An anonymized CV example. Sensitive identity and contact details are blurred." },
+      question: "What is the best way to use this sample CV?",
+      choices: ["Copy its work history and personal details into your CV", "Study its structure, then write your own accurate experience and contact details", "Assume every employer requires the same two-column design"], answer: 1,
+      rationale: ["Another person’s work history and contact details must not be presented as yours.", "Correct. Learn from the organization while using your own verified information.", "Follow each employer’s format requirements and consider readable, accessible layouts."],
+      scenario: { prompt: "Your introduction video says you have two years of tutoring experience, but your CV says four. What should you do?", choices: ["Check the dates and correct both materials so they describe your experience consistently and truthfully", "Leave both versions because employers may not notice", "Change both to ten years so they sound more impressive"], answer: 0, feedback: ["Exactly. Your video and CV should match on facts, dates, roles and qualifications.", "A mismatch can undermine trust and may be checked during an interview.", "Never inflate experience; accurate details are essential."] },
+      practice: ["Identify three sections in the example that you need in your own CV", "Choose one work bullet and note the action verb and teaching evidence it gives", "Write down one privacy detail you will leave off your public CV"],
+    },
+    ...laterModules["4"].lessons,
   ],
 };
