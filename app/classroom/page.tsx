@@ -9,8 +9,8 @@ const modules = [
   ["01", "Teaching setup and equipment", "Week 1", "Prepare your teaching space, equipment, internet and lighting.", 1, 1],
   ["02", "English and teaching foundations", "Weeks 1–3", "Build your language knowledge and core teaching skills.", 2, 2],
   ["03", "Introduction Video and ESL CV", "Week 4", "Create a professional introduction video and two tailored ESL CVs.", 3, 3],
-  ["04", "Practical platform training", "Weeks 5–6", "Practise teaching with online classroom platforms.", 5, 5],
-  ["05", "Get ready for the job", "Weeks 7–8", "Prepare applications, interviews and your career plan.", 6, 6],
+  ["04", "Practical platform training", "Weeks 5–6", "Practise teaching with online classroom platforms.", 5, 4],
+  ["05", "Get ready for the job", "Weeks 7–8", "Prepare applications, interviews and your career plan.", 6, 5],
 ];
 
 export default async function ClassroomPage() {
