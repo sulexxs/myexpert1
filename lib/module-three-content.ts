@@ -1,12 +1,7 @@
-import type { CourseModule } from "./later-module-content";
+import type { CourseLesson, CourseModule } from "./later-module-content";
 import { laterModules } from "./later-module-content";
 
-export const moduleThree: CourseModule = {
-  number: "3",
-  title: "Introduction Video and ESL CV",
-  week: "Week 4",
-  summary: "Create a truthful introduction video and build two tailored ESL CVs. All video and CV lessons are together in this module.",
-  lessons: [
+const introductionVideoLessons: CourseLesson[] = [
     {
       key: "module-3-purpose-audience", title: "Understand the purpose, viewer and privacy rules", time: "12 minutes",
       intro: "An introduction video is a short professional sample. It lets a school, agency, parent or adult learner hear how you communicate and see how you might make a learner feel. It is not your life story, a CV read aloud, or a promise that you must sound like somebody else.",
@@ -120,8 +115,8 @@ export const moduleThree: CourseModule = {
       intro: "Your final task is to make a one to two minute introduction video that is truthful, clear, role-focused and technically easy to watch. Use the criteria below to review it before you send it for feedback.",
       sections: [
         { heading: "Use a five-point review", paragraphs: ["Message: can the viewer tell your name, target learners and teaching approach? Truthfulness: can you support every statement about experience, results and qualifications? Delivery: can the viewer follow your words and feel your professional warmth? Technical quality: can they see your face and hear each sentence? Instructions: does your video meet the requested duration, orientation, format and deadline?", "For every point, choose ‘ready’ or write one exact revision. ‘Be more confident’ is hard to act on. ‘Move the cue card beside the lens and pause between the experience and teaching example’ gives you a clear next step. Ask a reviewer: What is the main message you remember? Which part was hardest to hear or follow? What one change would improve it?"] },
-        { heading: "Complete and safely share the file", paragraphs: ["Check the requested submission route and file format. If a link is used, test its permissions from a browser or account that is not yours. Never share an account password to help someone open a video. Keep a private backup copy. If you use WhatsApp, send the video directly to the academy support number and include your name and ‘Module 3 introduction video’ so the team can identify it.", "Do not post a video publicly unless the school explicitly requests a public link and you are comfortable with that. A private message or a properly restricted link gives you more control over who sees your recording. Review the file one last time before sending, then keep the version you submitted."] },
-        { heading: "Your submission task", paragraphs: ["Record your own one to two minute introduction video. It must use your real details, include a small example of how you explain an English point, and follow the specific employer or academy instructions. Send it for review using the WhatsApp link below. The team can then share feedback through the agreed support channel."] },
+        { heading: "Complete and safely share both files", paragraphs: ["Check the requested file format for your CV and video. If a link is used, test its permissions from a browser or account that is not yours. Never share an account password to help someone open a file. Keep private backup copies of both items. Do not post your video or CV publicly unless a verified employer specifically asks for a public link and you are comfortable with that.", "Send your completed ESL CV and your one to two minute introduction video together in one WhatsApp message to the MyExpert support number. Include your name and ‘Module 3 submission’ so the team can identify both files. Keep a copy of the versions you sent."] },
+        { heading: "Your combined submission", paragraphs: ["Prepare one accurate ESL CV and one clear, truthful introduction video. Your video should use your real details and include a small example of how you explain an English point. Keep the dates, roles, qualifications and strengths consistent in both items. Send your CV and video together to MyExpert on WhatsApp for review."] },
       ],
       question: "Which video is ready to submit?",
       choices: ["A clear, truthful video that follows the requested instructions and can be opened by the intended reviewer", "A video with a false certificate claim but excellent lighting", "A video link that only opens when the reviewer signs into your personal account"], answer: 0,
@@ -129,7 +124,7 @@ export const moduleThree: CourseModule = {
       scenario: { prompt: "Your video link works for you but is blocked for the reviewer. What should you do?", choices: ["Send your account password so the reviewer can sign in", "Leave it as it is and assume they will gain access", "Adjust the sharing permission or send through the requested secure channel, then test again"], answer: 2,
         feedback: ["Never share passwords or account access.", "A blocked link may prevent the reviewer from seeing your work.", "Right. Give the intended reviewer access without exposing your account, then verify the link." ] },
       practice: ["Review the final take for message, truthfulness, delivery, technical quality and instructions", "Confirm that the saved file plays and the viewer can access it", "Send your introduction video for feedback using the academy support link"],
-      resources: [{ label: "Send your Module 3 introduction video on WhatsApp", url: "https://wa.me/447442782852?text=Hello%20MyExpert%2C%20I%20am%20sending%20my%20Module%203%20introduction%20video%20for%20review." }],
+      resources: [{ label: "Send your Module 3 CV and introduction video together on WhatsApp", url: "https://wa.me/447442782852?text=Hello%20MyExpert%2C%20I%20am%20sending%20my%20Module%203%20CV%20and%20introduction%20video%20together%20for%20review." }],
     },
     {
       key: "module-4-redacted-cv-example", title: "Study the anonymized ESL CV example", time: "8 minutes",
@@ -145,6 +140,100 @@ export const moduleThree: CourseModule = {
       scenario: { prompt: "Your introduction video says you have two years of tutoring experience, but your CV says four. What should you do?", choices: ["Check the dates and correct both materials so they describe your experience consistently and truthfully", "Leave both versions because employers may not notice", "Change both to ten years so they sound more impressive"], answer: 0, feedback: ["Exactly. Your video and CV should match on facts, dates, roles and qualifications.", "A mismatch can undermine trust and may be checked during an interview.", "Never inflate experience; accurate details are essential."] },
       practice: ["Identify three sections in the example that you need in your own CV", "Choose one work bullet and note the action verb and teaching evidence it gives", "Write down one privacy detail you will leave off your public CV"],
     },
-    ...laterModules["4"].lessons,
+];
+
+const originalCvLessons = laterModules["4"].lessons;
+const teacherVickyLesson = introductionVideoLessons[6];
+const finalVideoLesson = introductionVideoLessons[7];
+
+function combineLessons(
+  key: string,
+  title: string,
+  time: string,
+  intro: string,
+  sourceLessons: CourseLesson[],
+  practice: string[],
+  questionSource?: CourseLesson,
+  imageSource?: CourseLesson,
+): CourseLesson {
+  return {
+    key,
+    title,
+    time,
+    intro,
+    sections: sourceLessons.flatMap((source) => [
+      { heading: source.title, paragraphs: [source.intro] },
+      ...source.sections,
+    ]),
+    practice,
+    resources: sourceLessons.flatMap((source) => source.resources ?? []),
+    ...(questionSource?.question && {
+      question: questionSource.question,
+      choices: questionSource.choices,
+      answer: questionSource.answer,
+      rationale: questionSource.rationale,
+    }),
+    ...(imageSource?.image && { image: imageSource.image }),
+  };
+}
+
+export const moduleThree: CourseModule = {
+  number: "3",
+  title: "Introduction Video and ESL CV",
+  week: "Week 4",
+  summary: "Plan and record a clear, truthful introduction video, build two tailored ESL CVs, learn from Teacher Vicky’s experience, then send both items together for review.",
+  lessons: [
+    combineLessons(
+      "module-3-plan-introduction",
+      "Plan a clear, truthful introduction",
+      "5 minutes",
+      "Choose who your introduction is for, decide what that viewer needs to know, and shape your real experience into a short, natural message.",
+      introductionVideoLessons.slice(0, 3),
+      ["Choose a likely viewer and write what they need to learn about you", "Draft the six parts of your own introduction using accurate facts"],
+      introductionVideoLessons[0],
+    ),
+    combineLessons(
+      "module-3-practise-delivery",
+      "Practise a warm, confident delivery",
+      "5 minutes",
+      "Make your prepared message easy to follow with a steady pace, natural pauses, and a friendly, professional manner.",
+      [introductionVideoLessons[3]],
+      ["Practise your opening and closing aloud at a comfortable pace", "Record a brief practice take and choose one delivery improvement"],
+    ),
+    combineLessons(
+      "module-3-record-video",
+      "Set up, record and review your video",
+      "6 minutes",
+      "Use the phone or laptop you have, make a short sound and picture check, and review your recording for one useful improvement at a time.",
+      [introductionVideoLessons[4], introductionVideoLessons[5]],
+      ["Make and listen to a ten-second sound and framing test", "Check battery, storage, light, background and the saved final file"],
+      introductionVideoLessons[4],
+    ),
+    combineLessons(
+      "module-3-build-esl-cv",
+      "Build a clear ESL CV from real evidence",
+      "6 minutes",
+      "Study the anonymized sample, identify what makes a CV easy to scan, and organize your own true experience, training and teaching evidence.",
+      [introductionVideoLessons[8], originalCvLessons[0], originalCvLessons[1]],
+      ["Identify the CV sections you need and gather your accurate dates and details", "Write two experience bullets that describe real teaching or transferable work"],
+      introductionVideoLessons[8],
+      introductionVideoLessons[8],
+    ),
+    combineLessons(
+      "module-3-tailor-cvs",
+      "Tailor and proofread two CV versions",
+      "5 minutes",
+      "Make one CV version for young-learner roles and one for adult-learner roles. Adjust the emphasis while keeping dates, titles and qualifications truthful.",
+      originalCvLessons.slice(2, 5),
+      ["Choose one real target role for each CV and highlight the relevant evidence", "Check facts, language, privacy, layout and the exported files"],
+    ),
+    combineLessons(
+      "module-3-vicky-and-submit",
+      "Learn from Teacher Vicky and submit both items",
+      "5 minutes + video",
+      "Watch Teacher Vicky’s experience when it is added, use her practical ideas in both your video and CV, then send the two finished items together for review.",
+      [teacherVickyLesson, finalVideoLesson],
+      ["Check that your video and both CV versions are accurate and tell a consistent story", "Send your introduction video and CV together to MyExpert on WhatsApp"],
+    ),
   ],
 };
